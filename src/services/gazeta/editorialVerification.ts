@@ -1,3 +1,4 @@
+import { R36_CURATED_EDITION, R36_EDITORIAL_SOURCE } from './r36CuratedEdition';
 import { R35_CURATED_EDITION, R35_EDITORIAL_SOURCE } from './r35CuratedEdition';
 import { R34_CURATED_EDITION, R34_EDITORIAL_SOURCE } from './r34CuratedEdition';
 import { R33_CURATED_EDITION, R33_EDITORIAL_SOURCE } from './r33CuratedEdition';
@@ -15,6 +16,7 @@ export interface ConfirmedRoundScore {
 
 // Editorial only: this confirmation does not change sporting data.
 const APPROVED_SOURCES = Object.freeze({
+  [R36_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R36 conferida para a edição autorizada', reference: R36_EDITORIAL_SOURCE.url + ' · ' + R36_EDITORIAL_SOURCE.modified}),
   [R35_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R35 conferida para a edição autorizada', reference: R35_EDITORIAL_SOURCE.url + ' · ' + R35_EDITORIAL_SOURCE.modified}),
   [R34_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R34 conferida e quartas homologadas pela Direção', reference: R34_EDITORIAL_SOURCE.url + ' · ' + R34_EDITORIAL_SOURCE.modified}),
   [R33_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R33 conferida para a prévia editorial', reference: R33_EDITORIAL_SOURCE.url + ' · ' + R33_EDITORIAL_SOURCE.modified}),
@@ -27,6 +29,7 @@ const APPROVED_SOURCES = Object.freeze({
   }),
 });
 export const CONFIRMED_ROUND_SCORES: readonly Readonly<ConfirmedRoundScore>[] = Object.freeze([
+  ...R36_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:36,clubId:t.id,clubName:t.name,score:t.score,sourceId:R36_EDITORIAL_SOURCE.id})),
   ...R35_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:35,clubId:t.id,clubName:t.name,score:t.score,sourceId:R35_EDITORIAL_SOURCE.id})),
   ...R34_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:34,clubId:t.id,clubName:t.name,score:t.score,sourceId:R34_EDITORIAL_SOURCE.id})),
   ...R33_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:33,clubId:t.id,clubName:t.name,score:t.score,sourceId:R33_EDITORIAL_SOURCE.id})),
@@ -64,6 +67,7 @@ export function getGazetaSourceWarning(teams: CartolaTeam[], round: number): str
     if (matches.length === 0) continue;
     if (matches.length !== 1 || !isRecordedScore(matches[0].scores?.[round]) ||
         matches[0].scores[round] !== fact.score) {
+      if (round === 36) return 'Há divergência ou ausência de dados na leitura da R36. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 35) return 'Há divergência ou ausência de dados na leitura da R35. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 34) return 'Há divergência ou ausência de dados na leitura da R34. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 33) return 'Há divergência ou ausência de dados na leitura da R33. A Gazeta preserva a edição conferida com a planilha oficial.';
@@ -77,6 +81,46 @@ export function getGazetaSourceWarning(teams: CartolaTeam[], round: number): str
 
 /** Every score in the story and WhatsApp comes from the same confirmed fact. */
 export function buildVerifiedGazetaEdition(round: number): GazetaEdition | null {
+  if (round === 36) {
+    const source = R36_EDITORIAL_SOURCE;
+    const edition = R36_CURATED_EDITION;
+    if (source.season !== 2026 || source.round !== 36 || source.records.length !== 50 ||
+        new Set(source.records.map(t => t.id)).size !== 50 || edition.radarClubs.length !== 50 ||
+        new Set(edition.radarClubs.map(t => t.id)).size !== 50 || edition.b10Digest.length !== 2 ||
+        source.cupApproval.status !== 'HOMOLOGADO' || !source.cupApproval.statement ||
+        source.cupApproval.authority !== 'Direção Só Camisa 10') return null;
+    for (const record of source.records) {
+      const previous = R35_CURATED_EDITION.radarClubs.find(t => t.id === record.id);
+      const digest = edition.radarClubs.find(t => t.id === record.id);
+      if (!previous || !digest || previous.name !== record.name ||
+          !validateRoundScoreCandidate({season:2026,round:36,clubId:record.id,clubName:record.name,score:record.score,sourceId:source.id}) ||
+          digest.roundScore !== record.score ||
+          Math.round(digest.geralPoints*100) !== Math.round(previous.geralPoints*100)+Math.round(record.score*100) ||
+          Math.round(digest.monthPoints*100) !== Math.round(previous.monthPoints*100)+Math.round(record.score*100) ||
+          record.previousPatrimonio !== R35_EDITORIAL_SOURCE.records.find(t => t.id === record.id)?.patrimonio) return null;
+    }
+    const winners = new Set<string>();
+    const participants = new Set<string>();
+    for (const match of edition.b10Digest) {
+      const firstLeg = R35_CURATED_EDITION.b10FirstLegDigest?.find(t => t.matchNumber === match.matchNumber);
+      const home = source.records.find(t => t.id === match.homeClub.id);
+      const away = source.records.find(t => t.id === match.awayClub.id);
+      if (!firstLeg || !home || !away || firstLeg.homeClub.id !== home.id || firstLeg.awayClub.id !== away.id ||
+          match.homeLeg1 !== firstLeg.homeScore || match.awayLeg1 !== firstLeg.awayScore ||
+          match.homeLeg2 !== home.score || match.awayLeg2 !== away.score || match.status !== 'ENCERRADO' ||
+          Math.round(match.homeAggregate*100) !== Math.round(match.homeLeg1*100)+Math.round(match.homeLeg2*100) ||
+          Math.round(match.awayAggregate*100) !== Math.round(match.awayLeg1*100)+Math.round(match.awayLeg2*100) ||
+          match.homeAggregate === match.awayAggregate ||
+          match.winnerId !== (match.homeAggregate > match.awayAggregate ? home.id : away.id) ||
+          Math.round(match.diff*100) !== Math.abs(Math.round(match.homeAggregate*100)-Math.round(match.awayAggregate*100)) ||
+          match.winnerName !== (match.winnerId === home.id ? home.name : away.name) ||
+          participants.has(home.id) || participants.has(away.id)) return null;
+      participants.add(home.id); participants.add(away.id); winners.add(match.winnerId);
+    }
+    if (participants.size !== 4 || winners.size !== 2 || !edition.radarClubs.filter(t => participants.has(t.id))
+        .every(t => t.b10StatusLabel === (winners.has(t.id) ? 'Classificado à Final · R37' : 'Disputa de terceiro lugar · R37'))) return null;
+    return edition;
+  }
   if (round === 35) {
     const source = R35_EDITORIAL_SOURCE;
     const edition = R35_CURATED_EDITION;
