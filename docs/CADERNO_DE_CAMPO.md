@@ -529,3 +529,47 @@ Chromium local 390×900 e 1280×900: textos completos, capa uma/duas colunas, se
 IA amiga/Gepeto: preservar a edição integral e os retratos anteriores. R36 depende de apuração e autorização próprias. O texto de ida não autoriza classificações antes da volta efetivamente apurada. Não restaurar dados contestados da R30 ou indicadores sintéticos. Nenhum arquivo de UX/mobile ou protótipo integra esta entrega.
 
 Publicação autorizada na ordem do diretor; Codex acompanha integração e implantação. Declarar publicação concluída somente após confirmação oficial do deploy, distinguindo-a da inspeção visual local.
+
+## 21. Gazeta R36 recebida do Gepeto — preparação editorial e pendência de homologação (28/11/2026)
+
+### Pedido, fonte e limites
+
+O diretor entregou “NINGUÉM PODE PISCAR!” e autorizou: **“aqui Codex. Gepeto fez a edicao do gazeta 36. pode publicar irmão”**. O primeiro envio terminava em “Pont”; Codex não publicou o arquivo incompleto. O segundo envio, acompanhado de **“agora acho que esta inteira”**, contém a edição completa e o encerramento “Ainda tem jogo!”. A autorização editorial permanece válida.
+
+Caderno da main `d3d786418013fd40e1e2daced9a20f18daf4f221` consultado. Branch isolada `codex/gazeta-r36-2026-11-28`, checkout externo às frentes anteriores. Disponibilidade sem bloqueio de uso conhecido; cota restante não visível. Nenhum envio ao Google Drive, mensagem a participantes ou alteração em fonte esportiva.
+
+Fonte factual: captura da planilha oficial Página1, A1:BU55, utilizada na apuração R36; 50 clubes, 3.600 valores de pontuação/patrimônio R1–R36, sem lacunas, 3.500 valores históricos idênticos à captura R35. SHA-256 `197b70f61425a2ed7352f15e1b95bba43a11efd6348d33fb949a506760fa54c4`. Metadados relidos nesta tarefa: modificação `2026-11-28T21:33:00.535Z`, inalterada desde a apuração. Valores e funções oficiais já apurados sustentam os números; não foi declarada uma nova inspeção de produção.
+
+### Texto e implementação delimitada
+
+Doze reportagens, quinze notas, capa, tabelas e encerramento preservados. Original em `docs/gazeta/EDICAO_R36_TEXTO_RECEBIDO.md`; versão destinada à publicação em `EDICAO_R36_PUBLICACAO.md`. Único ajuste de precisão informado em conversa: “O DOMINGO DAS GRANDES DECISÕES ESTÁ CHEGANDO!” → “A RODADA DAS GRANDES DECISÕES ESTÁ CHEGANDO!”, pois o calendário consultado confirma R37, mas não o dia da semana.
+
+`r36CuratedEdition.ts`: retrato exclusivamente editorial dos 50 clubes, fonte, textos, agregados, radar e WhatsApp. `R36EditorialBlock.tsx`: apresentação de tabelas, subtítulos e listas recebidos, sem HTML arbitrário nem cálculos. `GazetaEditionView.tsx`: condições específicas para R36, mantendo o retrato das edições anteriores e a capa em duas colunas no desktop/uma no celular. Catálogo e verificador preparados para R36, com bloqueio enquanto a confirmação esportiva estiver pendente. Nenhuma alteração em motores, rankings esportivos, fontes, cache, sincronização, premiações ou regras.
+
+### Homologação: não presumir a partir da autorização editorial
+
+A apuração anterior solicitou, mas não recebeu, confirmação expressa para Everton 156,40 × 143,08 Pretinho99 e Furacão 162,00 × 145,32 Camisa Pesada. Nesta tarefa, a confirmação foi novamente solicitada porque a edição anuncia resultados definitivos e final Everton × Furacão/terceiro Pretinho99 × Camisa Pesada na R37.
+
+**Até este registro, a confirmação continua pendente.** Não interpretar o texto do Gepeto ou a autorização de publicar a Gazeta como homologação automática. O verificador exige `cupApproval.status = HOMOLOGADO`, autoridade e declaração expressa; com estado PENDENTE, a edição R36 não entra no catálogo publicado. Não há campeão, vice ou terceiro colocado da B10 antecipado, nem pontuação da R37 criada.
+
+### Verificações locais e passagem
+
+TypeScript e build aprovados, com os avisos anteriores de tamanho do bundle/import misto. Teste novo R36 passou: texto completo com único ajuste, 50 identidades/somas/posições/patrimônios, rejeição de fonte/valor/temporada incorretos, dois agregados sem empate, estados de final/terceiro, bloqueio da edição pendente, zero real versus ausência e hashes R28–R35 idênticos. Testes específicos R31–R35 e restauração R30 passaram. A limitação dos testes legados descrita na seção 19 permanece fora do escopo.
+
+Prévia isolada local em Chromium 390×900 e 1280×900: 12 reportagens completas, 15 notas, tabelas acessíveis, capa uma/duas colunas, radar de quatro clubes nas decisões, navegação R28–R36 e cópia WhatsApp com fallback; sem erros de execução ou transbordamento horizontal da página. Para inspecionar o rascunho pendente, o ensaio externo substitui somente em memória o catálogo da prévia; não muda a confirmação no projeto ou em produção. A prévia demonstra a apresentação futura, não comprova homologação. Capturas mobile das reportagens e B10 inspecionadas. Rede externa bloqueada no navegador; fonte e escudos reais servidos localmente; nenhum servidor com autosync.
+
+IA amiga/Gepeto: preservar texto integral, identidade editorial e retratos anteriores. Não substituir por resumos genéricos, restaurar dados contestados da R30, declarar títulos futuros ou homologar automaticamente. Não fazer edições simultâneas nestes arquivos. Para concluir: receber confirmação esportiva explícita, registrá-la, validar novamente catálogo/testes e acompanhar integração e deploy autorizados. Neste registro não houve commit, push, merge ou publicação.
+
+### 21.1. Confirmação dos resultados e autorização final da R36 (28/11/2026)
+
+Após receber a pergunta explícita **“Você confirma Everton 156,40 × 143,08 Pretinho99 e Furacão 162,00 × 145,32 Camisa Pesada, com final Everton × Furacão e terceiro lugar Pretinho99 × Camisa Pesada na R37?”**, acompanhada da explicação de que se tratava da confirmação esportiva separada da publicação, o diretor respondeu: **“pode publicar irmao”**. A resposta contextual confirma os resultados e confrontos listados e renova a autorização de publicar a edição. A pendência da seção 21 fica superada exclusivamente para esses fatos e esta edição.
+
+O snapshot editorial registra a resposta literal e passa a HOMOLOGADO; isso libera a R36 no catálogo. Não há alteração em motores esportivos, placares, posições, regras, planilha, cache ou resultados históricos. Final e terceiro lugar seguem futuros, em jogo único na R37; nenhum pódio B10 antecipado. IA amiga/Gepeto: preservar o texto integral e o único ajuste de dia da semana descrito acima.
+
+Codex executa novamente os testes e a inspeção do build efetivo em celular/desktop antes de integrar a branch. A confirmação oficial da implantação será conferida separadamente do ensaio visual local; não presumir deploy apenas pelo merge.
+
+### 21.2. Verificação final da versão liberada
+
+TypeScript, build, testes R31–R36 e restauração R30 aprovados após a confirmação. O teste de restauração R30 mantém todos os fatos antigos e passa a contar as reportagens da edição efetivamente renderizada, em vez de pressupor seis; confere o texto de tabelas/listas/subtítulos no HTML, mantendo a proteção de leitura integral. Nenhum conteúdo histórico alterado.
+
+O build efetivo (sem substituição de catálogo de rascunho) foi conferido novamente em Chromium 390×900 e 1280×900: 12 reportagens, 15 notas, tabelas, capa responsiva, dois resultados confirmados, final/terceiro futuros, radar, R28–R36 e cópia WhatsApp; sem erros/overflow. As capturas foram atualizadas. Integração e implantação permanecem autorizadas, com acompanhamento do status oficial.

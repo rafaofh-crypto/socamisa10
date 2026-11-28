@@ -4,7 +4,7 @@ import {getPublishedGazetaEdition,getAvailableGazetaEditions} from './publishedG
 import {R35_EDITORIAL_SOURCE,R35_CURATED_EDITION} from './r35CuratedEdition';
 import {R34_EDITORIAL_SOURCE,R34_CURATED_EDITION} from './r34CuratedEdition';
 import {validateRoundScoreCandidate,getGazetaSourceWarning,isRecordedScore} from './editorialVerification';
-const e=getPublishedGazetaEdition(35)!;assert.ok(e);assert.equal(e,R35_CURATED_EDITION);assert.ok(Object.isFrozen(e));assert.deepEqual(getAvailableGazetaEditions().map(t=>t.round),[35,34,33,32,31,30,29,28]);assert.equal(getPublishedGazetaEdition(36),null);
+const e=getPublishedGazetaEdition(35)!;assert.ok(e);assert.equal(e,R35_CURATED_EDITION);assert.ok(Object.isFrozen(e));assert.deepEqual(getAvailableGazetaEditions().map(t=>t.round),[36,35,34,33,32,31,30,29,28]);assert.equal(getPublishedGazetaEdition(37),null);
 assert.equal(e.featuredStories.length,6);assert.equal(e.editorialNotes?.length,6);assert.equal(e.radarClubs.length,50);assert.equal(new Set(e.radarClubs.map(t=>t.id)).size,50);
 const received=readFileSync('docs/gazeta/EDICAO_R35_TEXTO_RECEBIDO.md','utf8');const norm=(s:string)=>s.replaceAll('*','').replace(/\s+/g,' ').trim();const{whatsappText,...shown}=e;const corpus=norm(JSON.stringify(shown));for(const p of received.slice(received.indexOf('# APAGÃO')).split(/\n\s*\n/).map(norm).filter(p=>p&&p!=='---'&&!p.startsWith('#')))assert.ok(corpus.includes(p),'Parágrafo recebido ausente: '+p);
 const sections=received.split(/\n## /).slice(0,7);for(const section of sections.slice(1))assert.ok(e.featuredStories.some(t=>t.headline===section.split('\n')[0]));assert.ok(e.whatsappText.includes('APAGÃO GERAL! NINGUÉM CHEGOU AOS 100!'));assert.ok(e.whatsappText.includes('PRÓXIMA PARADA: R36!'));

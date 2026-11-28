@@ -35,7 +35,11 @@ assert.ok(text.includes('229,49'));assert.ok(text.includes('200,39'));assert.ok(
 assert.ok(edition.whatsappText.includes(replacement.headline));
 assert.ok(edition.whatsappText.includes('80,58'));
 const html=renderToStaticMarkup(React.createElement(GazetaEditionView,{teams:[],currentRound:30}));
-assert.equal((html.match(/Ler reportagem completa/g)||[]).length,6);
 const renderedEdition=getPublishedGazetaEdition(getLatestGazetaEditionRound()!)!;
-for(const s of [...renderedEdition.featuredStories,...renderedEdition.crossStories])for(const paragraph of s.body)assert.ok(html.includes(paragraph.replaceAll('&','&amp;')),`${s.id}: corpo não pode ficar invisível no código`);
+assert.equal((html.match(/Ler reportagem completa/g)||[]).length,[...renderedEdition.featuredStories,...renderedEdition.crossStories].filter(s=>s.body.length>0).length);
+const renderedText=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+for(const s of [...renderedEdition.featuredStories,...renderedEdition.crossStories])for(const paragraph of s.body){
+ const parts=paragraph.startsWith('|')?paragraph.split('|').filter(cell=>cell.trim()&&!/^[:\-\s]+$/.test(cell)):paragraph.startsWith('- ')?paragraph.split('\n').map(line=>line.replace(/^- /,'')):[paragraph.replace(/^#{2,3} /,'')];
+ for(const part of parts)assert.ok(renderedText.includes(part.replaceAll('&','&amp;').replace(/\s+/g,' ').trim()),`${s.id}: corpo não pode ficar invisível no código`);
+}
 console.log('✓ Sete pautas distintas, reportagens completas acessíveis, virada comprovada, fatos retificados e WhatsApp preservados.');
