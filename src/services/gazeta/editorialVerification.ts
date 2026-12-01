@@ -1,3 +1,4 @@
+import { R37_CURATED_EDITION, R37_EDITORIAL_SOURCE } from './r37CuratedEdition';
 import { R36_CURATED_EDITION, R36_EDITORIAL_SOURCE } from './r36CuratedEdition';
 import { R35_CURATED_EDITION, R35_EDITORIAL_SOURCE } from './r35CuratedEdition';
 import { R34_CURATED_EDITION, R34_EDITORIAL_SOURCE } from './r34CuratedEdition';
@@ -16,6 +17,7 @@ export interface ConfirmedRoundScore {
 
 // Editorial only: this confirmation does not change sporting data.
 const APPROVED_SOURCES = Object.freeze({
+  [R37_EDITORIAL_SOURCE.id]: Object.freeze({authority:'Planilha oficial R37, B10 e novembro homologados pela Direção',reference:R37_EDITORIAL_SOURCE.url+' · '+R37_EDITORIAL_SOURCE.modified}),
   [R36_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R36 conferida para a edição autorizada', reference: R36_EDITORIAL_SOURCE.url + ' · ' + R36_EDITORIAL_SOURCE.modified}),
   [R35_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R35 conferida para a edição autorizada', reference: R35_EDITORIAL_SOURCE.url + ' · ' + R35_EDITORIAL_SOURCE.modified}),
   [R34_EDITORIAL_SOURCE.id]: Object.freeze({authority: 'Planilha oficial R34 conferida e quartas homologadas pela Direção', reference: R34_EDITORIAL_SOURCE.url + ' · ' + R34_EDITORIAL_SOURCE.modified}),
@@ -29,6 +31,7 @@ const APPROVED_SOURCES = Object.freeze({
   }),
 });
 export const CONFIRMED_ROUND_SCORES: readonly Readonly<ConfirmedRoundScore>[] = Object.freeze([
+  ...R37_EDITORIAL_SOURCE.records.map(t=>Object.freeze({season:2026,round:37,clubId:t.id,clubName:t.name,score:t.score,sourceId:R37_EDITORIAL_SOURCE.id})),
   ...R36_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:36,clubId:t.id,clubName:t.name,score:t.score,sourceId:R36_EDITORIAL_SOURCE.id})),
   ...R35_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:35,clubId:t.id,clubName:t.name,score:t.score,sourceId:R35_EDITORIAL_SOURCE.id})),
   ...R34_EDITORIAL_SOURCE.records.map(t => Object.freeze({season:2026,round:34,clubId:t.id,clubName:t.name,score:t.score,sourceId:R34_EDITORIAL_SOURCE.id})),
@@ -67,6 +70,7 @@ export function getGazetaSourceWarning(teams: CartolaTeam[], round: number): str
     if (matches.length === 0) continue;
     if (matches.length !== 1 || !isRecordedScore(matches[0].scores?.[round]) ||
         matches[0].scores[round] !== fact.score) {
+      if (round === 37) return 'Há divergência ou ausência de dados na leitura da R37. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 36) return 'Há divergência ou ausência de dados na leitura da R36. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 35) return 'Há divergência ou ausência de dados na leitura da R35. A Gazeta preserva a edição conferida com a planilha oficial.';
       if (round === 34) return 'Há divergência ou ausência de dados na leitura da R34. A Gazeta preserva a edição conferida com a planilha oficial.';
@@ -81,6 +85,52 @@ export function getGazetaSourceWarning(teams: CartolaTeam[], round: number): str
 
 /** Every score in the story and WhatsApp comes from the same confirmed fact. */
 export function buildVerifiedGazetaEdition(round: number): GazetaEdition | null {
+  if (round === 37) {
+    const source=R37_EDITORIAL_SOURCE, edition=R37_CURATED_EDITION;
+    if (source.season!==2026 || source.round!==37 || source.records.length!==50 ||
+        new Set(source.records.map(t=>t.id)).size!==50 || edition.radarClubs.length!==50 ||
+        new Set(edition.radarClubs.map(t=>t.id)).size!==50 || edition.b10Digest.length!==0 ||
+        edition.b10FirstLegDigest!==undefined || edition.b10SingleLegDigest?.length!==2 ||
+        edition.b10Podium?.length!==4 || source.cupApproval.status!=='HOMOLOGADO' ||
+        source.cupApproval.authority!=='Direção Só Camisa 10' ||
+        source.cupApproval.statement!=='Confirmo a homologação da B10 e de novembro' ||
+        source.monthlyApproval.statement!==source.cupApproval.statement ||
+        source.monthlyApproval.month!=='Novembro') return null;
+    for (const record of source.records) {
+      const previous=R36_CURATED_EDITION.radarClubs.find(t=>t.id===record.id);
+      const digest=edition.radarClubs.find(t=>t.id===record.id);
+      if (!previous || !digest || previous.name!==record.name ||
+          !validateRoundScoreCandidate({season:2026,round:37,clubId:record.id,clubName:record.name,score:record.score,sourceId:source.id}) ||
+          digest.roundScore!==record.score ||
+          Math.round(digest.geralPoints*100)!==Math.round(previous.geralPoints*100)+Math.round(record.score*100) ||
+          Math.round(digest.monthPoints*100)!==Math.round(previous.monthPoints*100)+Math.round(record.score*100) ||
+          record.previousPatrimonio!==R36_EDITORIAL_SOURCE.records.find(t=>t.id===record.id)?.patrimonio) return null;
+    }
+    const podium=edition.b10Podium;
+    if (podium.some((t,i)=>t.rank!==i+1 || t.club.id!==source.cupApproval.podium[i])) return null;
+    const semiWinners=R36_CURATED_EDITION.b10Digest.map(t=>t.winnerId);
+    const finalPair=edition.b10SingleLegDigest[0], thirdPair=edition.b10SingleLegDigest[1];
+    if (!semiWinners.includes(finalPair.homeClub.id) || !semiWinners.includes(finalPair.awayClub.id) ||
+        semiWinners.includes(thirdPair.homeClub.id) || semiWinners.includes(thirdPair.awayClub.id)) return null;
+    const participants=new Set<string>();
+    for (const [index,match] of edition.b10SingleLegDigest.entries()) {
+      const home=source.records.find(t=>t.id===match.homeClub.id),away=source.records.find(t=>t.id===match.awayClub.id);
+      if (!home || !away || match.round!==37 || match.homeScore!==home.score || match.awayScore!==away.score ||
+          match.homeScore===match.awayScore || participants.has(home.id) || participants.has(away.id) ||
+          match.winnerId!==(match.homeScore>match.awayScore?home.id:away.id) ||
+          match.winnerName!==(match.winnerId===home.id?home.name:away.name) ||
+          Math.round(match.diff*100)!==Math.abs(Math.round(home.score*100)-Math.round(away.score*100))) return null;
+      const winnerRank=index===0?1:3,loserRank=index===0?2:4;
+      if (podium.find(t=>t.rank===winnerRank)?.club.id!==match.winnerId ||
+          podium.find(t=>t.rank===loserRank)?.club.id!==(match.winnerId===home.id?away.id:home.id)) return null;
+      participants.add(home.id);participants.add(away.id);
+    }
+    if (participants.size!==4 || !edition.radarClubs.filter(t=>participants.has(t.id))
+        .every(t=>t.b10StatusLabel.includes('homologado')) ||
+        edition.monthlyTop5[0]?.name!==edition.radarClubs.find(t=>t.id===source.monthlyApproval.championId)?.name ||
+        edition.monthlyTop5[0]?.points!==386.61) return null;
+    return edition;
+  }
   if (round === 36) {
     const source = R36_EDITORIAL_SOURCE;
     const edition = R36_CURATED_EDITION;

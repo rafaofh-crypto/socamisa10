@@ -151,6 +151,13 @@ export interface GazetaEdition {
   featuredStories: GazetaStory[];
   crossStories: GazetaStory[];
   b10Digest: CupMatchReport[];
+  b10SingleLegDigest?: {
+    matchNumber: number; title: string;
+    homeClub: CupMatchReport['homeClub']; awayClub: CupMatchReport['awayClub'];
+    homeScore: number; awayScore: number; round: number;
+    winnerId: string; winnerName: string; diff: number;
+  }[];
+  b10Podium?: { rank: number; club: CupMatchReport['homeClub'] }[];
   b10EditorialSummary?: { intro: string; semifinalTitle: string; semifinalParagraphs: string[] };
   b10FirstLegDigest?: {
     matchNumber: number;

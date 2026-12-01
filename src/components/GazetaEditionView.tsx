@@ -1,3 +1,4 @@
+import { R37CupResults } from './R37CupResults';
 import { R36EditorialBlock } from './R36EditorialBlock';
 import React, { useState, useMemo, useEffect } from 'react';
 import { CartolaTeam } from '../services/cartolaService';
@@ -91,7 +92,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
 
       const statusLabel = club.b10StatusLabel || '';
       if (selectedFilter === 'OITAVAS') {
-        return edition.round === 36 ? (statusLabel.includes('Final') || statusLabel.includes('terceiro lugar')) : edition.round === 35 ? statusLabel.includes('Semifinais') : edition.round === 34 ? statusLabel.includes('Classificado às Semifinais') : edition.round === 33 ? statusLabel.includes('Quartas') : edition.round === 32 ? statusLabel.includes('Classificado às Quartas') : statusLabel.includes('Oitavas');
+        return edition.round === 37 ? !!edition.b10Podium?.some(t=>t.club.id===club.id) : edition.round === 36 ? (statusLabel.includes('Final') || statusLabel.includes('terceiro lugar')) : edition.round === 35 ? statusLabel.includes('Semifinais') : edition.round === 34 ? statusLabel.includes('Classificado às Semifinais') : edition.round === 33 ? statusLabel.includes('Quartas') : edition.round === 32 ? statusLabel.includes('Classificado às Quartas') : statusLabel.includes('Oitavas');
       }
       if (selectedFilter === 'ELIMINADOS') {
         return statusLabel.includes('Eliminado') || statusLabel.includes('Playoff');
@@ -260,7 +261,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
             <p className="text-slate-300">{edition.geralTop5[0].points} pts</p>
           </div>}
           {edition.monthlyTop5.length > 0 && <div className="bg-black/40 border border-white/5 rounded-2xl p-3.5">
-            <span className="text-[10px] text-slate-500 block">{(edition.round === 34 || edition.round === 35 || edition.round === 36) ? 'Líder parcial de novembro' : edition.round === 33 ? 'Outubro · resultado apurado' : 'Líder do Mês'}</span>
+            <span className="text-[10px] text-slate-500 block">{edition.round === 37 ? 'Campeão de novembro' : (edition.round === 34 || edition.round === 35 || edition.round === 36) ? 'Líder parcial de novembro' : edition.round === 33 ? 'Outubro · resultado apurado' : 'Líder do Mês'}</span>
             <strong className="text-purple-400">{edition.monthlyTop5[0].name}</strong>
             <p className="text-slate-300">{edition.monthlyTop5[0].points} pts</p>
           </div>}
@@ -287,11 +288,11 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
             {edition.headlineStory.subheadline}
           </p>
 
-          {(edition.round === 31 || edition.round === 32 || edition.round === 33 || edition.round === 34 || edition.round === 35 || edition.round === 36) ? (
+          {(edition.round === 31 || edition.round === 32 || edition.round === 33 || edition.round === 34 || edition.round === 35 || edition.round === 36 || edition.round === 37) ? (
             <article aria-label="Reportagem de capa completa" className="bg-black/30 border border-white/5 rounded-2xl p-5 sm:p-8">
               <div className="space-y-5 md:columns-2 md:gap-10 text-sm sm:text-base text-slate-300 font-sans leading-relaxed [&>p]:break-inside-avoid">
                 <p>{edition.headlineStory.lead}</p>
-                {(edition.headlineStory.body || []).map((paragraph, index) => edition.round === 36 ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
+                {(edition.headlineStory.body || []).map((paragraph, index) => (edition.round === 36 || edition.round === 37) ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
               </div>
             </article>
           ) : (
@@ -372,7 +373,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
                 {story.body.length > 0 && <details className="text-xs text-slate-300 font-sans">
                   <summary className="cursor-pointer font-bold text-[#D4AF37] py-2">Ler reportagem completa</summary>
                   <div className="space-y-3 pt-2 leading-relaxed">
-                    {story.body.map((paragraph, index) => edition.round === 36 ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
+                    {story.body.map((paragraph, index) => (edition.round === 36 || edition.round === 37) ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
                   </div>
                 </details>}
               </div>
@@ -426,7 +427,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
                 {story.body.length > 0 && <details className="text-xs text-slate-300 font-sans">
                   <summary className="cursor-pointer font-bold text-[#D4AF37] py-2">Ler reportagem completa</summary>
                   <div className="space-y-3 pt-2 leading-relaxed">
-                    {story.body.map((paragraph, index) => edition.round === 36 ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
+                    {story.body.map((paragraph, index) => (edition.round === 36 || edition.round === 37) ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index}>{paragraph}</p>)}
                   </div>
                 </details>}
               </div>
@@ -445,7 +446,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
       </div>}
 
       {edition.editorialNotes && <section className="rounded-3xl border border-[#D4AF37]/20 bg-[#121216] p-6 sm:p-8 space-y-5">
-        <h3 className="text-xl sm:text-2xl font-black font-display uppercase text-[#D4AF37]">{edition.round === 36 ? 'Radar C10 · Outros personagens da rodada' : edition.round === 35 ? 'Radar C10 · O que mais aconteceu na R35' : edition.round === 34 ? 'Radar C10 · O que mais aconteceu na R34' : edition.round === 33 ? 'Radar C10 · Outras histórias da R33' : edition.round === 32 ? 'Radar C10 · A rodada também teve isso' : 'Notas da redação · A R31 também teve isso'}</h3>
+        <h3 className="text-xl sm:text-2xl font-black font-display uppercase text-[#D4AF37]">{edition.round === 37 ? 'Radar C10 · Porque o campeonato acontece em todos os cantos da tabela.' : edition.round === 36 ? 'Radar C10 · Outros personagens da rodada' : edition.round === 35 ? 'Radar C10 · O que mais aconteceu na R35' : edition.round === 34 ? 'Radar C10 · O que mais aconteceu na R34' : edition.round === 33 ? 'Radar C10 · Outras histórias da R33' : edition.round === 32 ? 'Radar C10 · A rodada também teve isso' : 'Notas da redação · A R31 também teve isso'}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {edition.editorialNotes.map(note => <article key={note.title} className="space-y-2">
             <h4 className="font-bold text-white text-sm">{note.title}</h4>
@@ -477,6 +478,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
       </section>}
 
       {/* 6. GIRO DAS COPAS: B10 FASE 4 & M10 MUNDIAL */}
+      {edition.round === 37 && <R37CupResults edition={edition} />}
       {(edition.b10Digest.length > 0 || edition.stats.m10Champion || edition.geralTop5.length > 0) && <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* TABELA DOS 16 CONFRONTOS B10 */}
         {edition.b10Digest.length > 0 && <div className="lg:col-span-2 rounded-3xl border border-white/10 bg-[#121216] p-6 space-y-4">
@@ -542,7 +544,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
           </div>
           {edition.b10EditorialSummary && <div className="pt-4 border-t border-white/10 space-y-3">
             <h4 className="text-sm font-bold text-[#D4AF37]">{edition.b10EditorialSummary.semifinalTitle}</h4>
-            {edition.b10EditorialSummary.semifinalParagraphs.map((paragraph, index) => edition.round === 36 ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index} className="text-sm text-slate-300 leading-relaxed">{paragraph}</p>)}
+            {edition.b10EditorialSummary.semifinalParagraphs.map((paragraph, index) => (edition.round === 36 || edition.round === 37) ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index} className="text-sm text-slate-300 leading-relaxed">{paragraph}</p>)}
           </div>}
         </div>
 
@@ -615,7 +617,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
                 onClick={() => setSelectedFilter('OITAVAS')}
                 className={`px-2.5 py-1 rounded-lg cursor-pointer ${selectedFilter === 'OITAVAS' ? 'bg-emerald-500 text-white font-bold' : 'text-slate-400 hover:text-white'}`}
               >
-                {edition.round === 36 ? 'Decisões B10' : edition.round >= 34 ? 'Semifinais B10' : edition.round >= 32 ? 'Quartas B10' : 'Oitavas B10'}
+                {edition.round === 37 ? 'Top 4 B10' : edition.round === 36 ? 'Decisões B10' : edition.round >= 34 ? 'Semifinais B10' : edition.round >= 32 ? 'Quartas B10' : 'Oitavas B10'}
               </button>
               <button
                 onClick={() => setSelectedFilter('ELIMINADOS')}
@@ -674,7 +676,7 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
                 </div>
                 <div className="bg-zinc-900/60 p-1.5 rounded-lg">
                   <span className="text-slate-500 block text-[8px] uppercase">Copa B10</span>
-                  <span className={`font-bold truncate block ${(edition.round === 36 ? club.b10StatusLabel.includes('Final') : edition.round === 35 ? club.b10StatusLabel.includes('Semifinais') : edition.round === 34 ? club.b10StatusLabel.includes('Classificado às Semifinais') : edition.round === 33 ? club.b10StatusLabel.includes('Quartas') : edition.round === 32 ? club.b10StatusLabel.includes('Classificado às Quartas') : club.b10StatusLabel.includes('Oitavas')) ? 'text-emerald-400' : 'text-slate-400'}`}>
+                  <span className={`font-bold truncate block ${(edition.round === 37 ? club.b10StatusLabel.includes('homologado') : edition.round === 36 ? club.b10StatusLabel.includes('Final') : edition.round === 35 ? club.b10StatusLabel.includes('Semifinais') : edition.round === 34 ? club.b10StatusLabel.includes('Classificado às Semifinais') : edition.round === 33 ? club.b10StatusLabel.includes('Quartas') : edition.round === 32 ? club.b10StatusLabel.includes('Classificado às Quartas') : club.b10StatusLabel.includes('Oitavas')) ? 'text-emerald-400' : 'text-slate-400'}`}>
                     {club.b10StatusLabel}
                   </span>
                 </div>
@@ -684,8 +686,8 @@ export const GazetaEditionView: React.FC<GazetaEditionViewProps> = ({ teams = []
         </div>
       </div>}
       {edition.closingParagraphs && <section className="rounded-3xl border border-[#D4AF37]/25 bg-gradient-to-r from-[#14141a] to-[#101014] p-6 sm:p-8 space-y-4">
-        <h3 className="text-xl font-black font-display uppercase text-[#D4AF37]">{edition.round === 36 ? 'PRÓXIMA PARADA: R37' : edition.round === 35 ? 'PRÓXIMA PARADA: R36!' : edition.round === 34 ? 'Próxima parada: R35!' : edition.round === 33 ? 'Próximo capítulo · R34: quem vai às semifinais?' : edition.round === 32 ? 'Próximo capítulo · Quartas de final da B10' : 'A próxima rodada promete'}</h3>
-        {edition.closingParagraphs.map((paragraph, index) => edition.round === 36 ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index} className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">{paragraph}</p>)}
+        <h3 className="text-xl font-black font-display uppercase text-[#D4AF37]">{edition.round === 37 ? 'FALTA UMA!' : edition.round === 36 ? 'PRÓXIMA PARADA: R37' : edition.round === 35 ? 'PRÓXIMA PARADA: R36!' : edition.round === 34 ? 'Próxima parada: R35!' : edition.round === 33 ? 'Próximo capítulo · R34: quem vai às semifinais?' : edition.round === 32 ? 'Próximo capítulo · Quartas de final da B10' : 'A próxima rodada promete'}</h3>
+        {edition.closingParagraphs.map((paragraph, index) => (edition.round === 36 || edition.round === 37) ? <R36EditorialBlock key={index} text={paragraph} /> : <p key={index} className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">{paragraph}</p>)}
       </section>}
     </div>
   );
