@@ -573,3 +573,35 @@ Codex executa novamente os testes e a inspeção do build efetivo em celular/des
 TypeScript, build, testes R31–R36 e restauração R30 aprovados após a confirmação. O teste de restauração R30 mantém todos os fatos antigos e passa a contar as reportagens da edição efetivamente renderizada, em vez de pressupor seis; confere o texto de tabelas/listas/subtítulos no HTML, mantendo a proteção de leitura integral. Nenhum conteúdo histórico alterado.
 
 O build efetivo (sem substituição de catálogo de rascunho) foi conferido novamente em Chromium 390×900 e 1280×900: 12 reportagens, 15 notas, tabelas, capa responsiva, dois resultados confirmados, final/terceiro futuros, radar, R28–R36 e cópia WhatsApp; sem erros/overflow. As capturas foram atualizadas. Integração e implantação permanecem autorizadas, com acompanhamento do status oficial.
+
+## 22. Gazeta R37 recebida em PDF — publicação autorizada (30/11/2026)
+
+### Pedido e fonte
+
+O diretor entregou `GAZETA_C10_EDICAO_37_FINAL.pdf` e autorizou: **“aqui a edicao da gazeta 37. pode publicar no app codex! manda bala.”** Autorizados implementação editorial, testes, integração e publicação desta edição. Branch isolada `codex/gazeta-r37-publicacao-2026-11-30`, base main `a9bd564e088b902808e10a42b2e7e3d8b141df3d`. Caderno atual consultado. Disponibilidade sem bloqueio conhecido; cota restante não visível. Nenhum envio ao Google Drive.
+
+PDF completo, nove páginas, preservado em `docs/gazeta/EDICAO_R37_RECEBIDA.pdf`; extração por blocos mantém parágrafos/subtítulos sem rodapés e numeração de página. Texto extraído em `EDICAO_R37_TEXTO_EXTRAIDO.md` e publicação em `EDICAO_R37_PUBLICACAO.md`. Mantidas capa, dez reportagens, 16 notas, tabelas, chamadas e encerramento. Um único ajuste de precisão, informado na conversa: Jammes precisa descontar **“mais de 13,75 pontos”** para ultrapassar Pirika, em vez de exatamente 13,75 (que apenas iguala os totais). Nenhuma pauta removida ou resumida.
+
+Dados da apuração R37, Página1, A1:BW55: 50 clubes, 1.850 pontuações e 1.850 patrimônios, sem lacunas; 3.600 valores R1–R36 coincidem com a captura R36. Metadados relidos nesta publicação: `2026-11-30T19:25:02.964Z`, inalterados desde a apuração. SHA-256 da representação da captura `5ad384c9d0e957723b2441d12698fb34c0708d4d43a09bb5b8713c86813f8477`. Hash do PDF registrado no snapshot. Funções oficiais e dados conferidos sustentam os números; nenhuma causa individual de desempenho ou scout foi inferida.
+
+### Confirmações expressas da Direção
+
+Na apuração, o diretor confirmou: **“Confirmo a homologação da B10 e de novembro”**, respondendo à pergunta que especificava Everton 102,06 × 98,26 Furacão, Camisa Pesada 99,46 × 83,66 Pretinho99 e Marixco 386,61 × 386,21 Monges no mês. Pódio B10: Everton, Furacão, Camisa Pesada e Pretinho99. Margens: final 3,80; terceiro 15,80; novembro 0,40. Essa confirmação preexistia à autorização editorial e está preservada no snapshot.
+
+O PDF trouxe uma informação nova: dez premiados na Rodada Especial R38 e mesmo formato na R1. Codex pediu confirmação, pois a regra não estava comprovada na apuração/código consultado. O diretor respondeu literalmente: **“Confirmo a Rodada Especial R38 com dez premiados e o mesmo formato na R1”**. Mantida essa informação no texto, com registro de sua autoridade no snapshot. **Não foram modificadas regras ou configurações de premiação do sistema**, nem introduzidos valores financeiros.
+
+### Implementação editorial delimitada
+
+`r37CuratedEdition.ts`: fonte R37, PDF, confirmações, textos completos, radar dos 50, tabelas, WhatsApp e os dois jogos únicos. `types.ts` recebe campos opcionais para jogos únicos e classificação final, sem inventar volta/zero de partida inexistente. `R37CupResults.tsx` mostra placares e quatro primeiros homologados, sem classificados futuros. `GazetaEditionView.tsx` aplica condições específicas da R37: capa em duas colunas no desktop/uma no celular, leitura completa, tabelas pelo renderizador existente, campeão de novembro e filtro “Top 4 B10”.
+
+`editorialVerification.ts` confere identidades/valores/somas com R36, patrimônio anterior, pares e vencedores, margens, classificação final e homologações. Catálogo inclui R37 e mantém R38 indisponível. Nenhum motor esportivo, dado oficial, posição, regra, desempate, fonte, planilha, sincronização ou cache alterado. Edições anteriores preservadas; Geral e turno seguem abertos, sem campeão antecipado.
+
+### Verificações e passagem
+
+TypeScript e build aprovados, com os avisos anteriores de tamanho de bundle/importação mista. Teste R37: comparação do texto integral com o extraído do PDF, único ajuste, hash do PDF, 50 clubes/somas/posições/patrimônios, rejeição de fonte/valor/temporada incorretos, dois jogos únicos sem volta fictícia, pódio e novembro homologados, Rodada Especial confirmada, zero versus ausência e hashes R28–R36 idênticos. Testes R31–R36 e restauração R30 aprovados; testes antigos foram atualizados apenas para reconhecer o novo catálogo/próxima edição ausente. A limitação dos testes legados registrada na seção 19 permanece fora do escopo.
+
+Chromium local 390×900 e 1280×900 no build efetivo: capa uma/duas colunas, dez reportagens completas, 16 notas, tabelas, dois jogos únicos, classificação final, campeão de novembro, filtro dos quatro clubes, histórico R28–R37 e cópia WhatsApp com fallback. Sem erros de execução ou overflow horizontal. Navegador com rede externa bloqueada, escudos e dados reais locais; nenhum servidor com autosync ou envio de WhatsApp. A inspeção visual é local e não comprova o estado da interface/cache de produção.
+
+IA amiga/Gepeto: preservar o texto integral do PDF e o único ajuste, as confirmações expressas e a qualidade editorial. Não substituir por resumos genéricos, restaurar dados contestados da R30, criar volta nas decisões únicas ou antecipar campeões da Geral/turno. A confirmação da Rodada Especial é editorial nesta tarefa, não mudança de regras ou prêmio. Não fazer edições simultâneas nestes arquivos e não salvar no Drive sem autorização prévia.
+
+Publicação autorizada pela ordem do diretor. Codex acompanha a integração e a implantação e só declarará publicação concluída após o status oficial da Vercel, separadamente da revisão local.

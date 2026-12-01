@@ -8,8 +8,8 @@ import { buildVerifiedGazetaEdition, validateRoundScoreCandidate, isRecordedScor
 const approved = s.cupApproval.status === 'HOMOLOGADO';
 assert.equal(buildVerifiedGazetaEdition(36), approved ? e : null);
 assert.equal(getPublishedGazetaEdition(36), approved ? e : null);
-assert.equal(getPublishedGazetaEdition(37), null);
-assert.deepEqual(getAvailableGazetaEditions().map(x=>x.round), approved ? [36,35,34,33,32,31,30,29,28] : [35,34,33,32,31,30,29,28]);
+assert.equal(getPublishedGazetaEdition(38), null);
+assert.deepEqual(getAvailableGazetaEditions().map(x=>x.round), approved ? [37,36,35,34,33,32,31,30,29,28] : [35,34,33,32,31,30,29,28]);
 assert.equal(e.featuredStories.length,12);assert.equal(e.editorialNotes?.length,15);
 assert.equal(e.radarClubs.length,50);assert.equal(new Set(e.radarClubs.map(t=>t.id)).size,50);
 const received=readFileSync('docs/gazeta/EDICAO_R36_TEXTO_RECEBIDO.md','utf8');
