@@ -1,3 +1,4 @@
+import {FINANCE_2026,money2026} from '../services/finance2026';
 import React from "react";
 import TeamShield from "./TeamShield";
 import { Trophy, Star, Sparkles, ShieldCheck, Award, AlertCircle } from "lucide-react";
@@ -187,7 +188,7 @@ export default function CopaSocialCard({
             <div className="mt-4 pt-4 border-t border-white/5 flex items-baseline justify-between">
               <span className="text-[10px] font-mono text-[#D4AF37] font-bold">1º LUGAR INVICTO</span>
               <span className="text-[11px] font-mono font-black text-white bg-gradient-to-r from-yellow-500 to-amber-600 px-3.5 py-1.5 rounded-lg border border-white/15 uppercase tracking-wide">
-                R$ 300,00 + 🏆
+                {money2026(FINANCE_2026.m10[0])} + 🏆
               </span>
             </div>
           </div>
@@ -218,7 +219,7 @@ export default function CopaSocialCard({
             <div className="mt-4 pt-3 border-t border-white/5 flex items-baseline justify-between">
               <span className="text-[9px] font-mono text-slate-400">2º LUGAR</span>
               <span className="text-xs font-mono font-black text-slate-200 bg-slate-400/15 px-2.5 py-1 rounded">
-                R$ 150,00
+                {money2026(FINANCE_2026.m10[1])}
               </span>
             </div>
           </div>
@@ -249,7 +250,7 @@ export default function CopaSocialCard({
             <div className="mt-4 pt-3 border-t border-white/5 flex items-baseline justify-between">
               <span className="text-[9px] font-mono text-slate-400">3º LUGAR</span>
               <span className="text-xs font-mono font-black text-amber-500 bg-amber-700/15 px-2.5 py-1 rounded">
-                R$ 80,00
+                {money2026(FINANCE_2026.m10[2])}
               </span>
             </div>
           </div>
@@ -280,7 +281,7 @@ export default function CopaSocialCard({
             <div className="mt-4 pt-3 border-t border-white/5 flex items-baseline justify-between">
               <span className="text-[9px] font-mono text-slate-400">4º LUGAR</span>
               <span className="text-xs font-mono font-black text-purple-400 bg-purple-550/15 px-2.5 py-1 rounded">
-                R$ 50,00
+                {money2026(FINANCE_2026.m10[3])}
               </span>
             </div>
           </div>

@@ -42,7 +42,7 @@ export default function Header({
               <span>Só Camisa 10</span>
               <span className="text-gold">2026</span>
             </h1>
-            <p className="text-[9px] font-mono tracking-widest text-slate-400 uppercase mt-1">SaaS de Gestão e Ligas Fantasy</p>
+            <p className="text-[9px] font-mono tracking-widest text-slate-400 uppercase mt-1">{currentRound>=38?"Temporada 2026 · 38 rodadas":"Liga Só Camisa 10 · Temporada 2026"}</p>
           </div>
         </div>
 

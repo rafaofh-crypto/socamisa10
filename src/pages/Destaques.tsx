@@ -1,3 +1,6 @@
+import {FINANCE_2026,money2026} from '../services/finance2026';
+import {SpecialRoundResults} from '../components/SpecialRoundResults';
+import {observedPatrimonio,finiteScore,isSpecialRound} from '../services/season2026';
 import React, { useState, useMemo } from "react";
 import { 
   Sparkles, 
@@ -25,30 +28,6 @@ interface DestaquesProps {
 // Function to generate standard slugs from team names for matching
 const getSlug = (name: string) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-// Function to calculate deterministic but realistic patrimonio for teams
-function getPatrimonioForSelectedRound(team: CartolaTeam, selectedRound: number): number {
-  if (team.patrimonios && team.patrimonios[selectedRound] !== undefined) {
-    return team.patrimonios[selectedRound];
-  }
-
-  const slug = getSlug(team.name);
-  if (slug === "onodi-floripa") return 184.20;
-  if (slug === "ribeiro-copeiro-84-f-c") return 178.50;
-  if (slug === "montinho-artilheiro-fc") return 175.40;
-  if (slug === "sovaco-da-pantera") return 172.10;
-  if (slug === "real-barreiros-fc") return 165.80;
-  
-  // Deterministic calculation for standard teams based on overall performance up to selectedRound
-  const rounds = Array.from({ length: selectedRound }, (_, i) => i + 1);
-  const totalScore = rounds.reduce((sum, r) => sum + (team.scores[r] || 0), 0);
-  
-  const base = 100 + (totalScore * 0.054);
-  const hash = team.name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const variation = (hash % 120) / 10 - 6.0; // -6.0 to +6.0
-  
-  return Number(Math.min(160, Math.max(93.10, base + variation)).toFixed(2));
-}
-
 export default function Destaques({ teams, currentRound }: DestaquesProps) {
   const [selectedRound, setSelectedRound] = useState<number>(currentRound);
 
@@ -60,12 +39,13 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
     let minScore = Infinity;
 
     teams.forEach((t) => {
-      const score = t.scores[selectedRound] || 0;
+      const score = t.scores[selectedRound];
+      if(!finiteScore(score))return;
       if (score > maxScore) {
         maxScore = score;
         mito = t;
       }
-      if (score < minScore && score > 0) {
+      if (score < minScore) {
         minScore = score;
         lanterna = t;
       }
@@ -86,7 +66,8 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
     let maxPatr = -Infinity;
 
     teams.forEach((t) => {
-      const patr = getPatrimonioForSelectedRound(t, selectedRound);
+      const patr = observedPatrimonio(t, selectedRound);
+      if(patr===null)return;
       if (patr > maxPatr) {
         maxPatr = patr;
         bestTeam = t;
@@ -138,7 +119,8 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
       }
     }
 
-    const monthRounds = MONTH_TO_ROUNDS[foundMonth] || [selectedRound];
+    if(isSpecialRound(selectedRound))return {team:null,value:0,monthName:'Rodada Especial',isCompleted:false,roundsCount:0,totalRounds:0};
+    const monthRounds = MONTH_TO_ROUNDS[foundMonth] || [];
     // Rounds in this month played up to selectedRound
     const playedRoundsInMonth = monthRounds.filter((r) => r <= selectedRound);
     const roundsToEvaluate = playedRoundsInMonth.length > 0 ? playedRoundsInMonth : [selectedRound];
@@ -200,23 +182,7 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
       return { foguete: null, ancora: null };
     }
 
-    if (selectedRound <= 1) {
-      // Fallback fallback for round 1
-      const defaultFoguete = teams.find(t => getSlug(t.name) === "rivers-of-babylon") || teams[0];
-      const defaultAncora = teams.find(t => getSlug(t.name) === "chinchila-cabecuda") || teams[teams.length - 1];
-      return {
-        foguete: { 
-          team: defaultFoguete, 
-          diff: 12,
-          tagline: "Arrancada inicial espetacular para consolidar posições!"
-        },
-        ancora: { 
-          team: defaultAncora, 
-          diff: 9,
-          tagline: "Esqueceu de fechar o mercado de transferências!"
-        }
-      };
-    }
+    if (selectedRound<=1)return {foguete:null,ancora:null};
 
     const prevRounds = Array.from({ length: selectedRound - 1 }, (_, i) => i + 1);
     const currRounds = Array.from({ length: selectedRound }, (_, i) => i + 1);
@@ -251,24 +217,24 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
     });
 
     return {
-      foguete: {
+      foguete: maxClimb>0 ? {
         team: foguete || teams[0],
-        diff: Math.max(1, maxClimb),
+        diff: maxClimb,
         tagline: maxClimb > 0 
           ? `Subiu +${maxClimb} ${maxClimb === 1 ? "posição" : "posições"} na tabela geral com essa rodada espetacular!`
           : "Recuperou fôlego valioso na rodada atual."
-      },
-      ancora: {
+      } : null,
+      ancora: maxDrop>0 ? {
         team: ancora || teams[teams.length - 1],
-        diff: Math.max(1, maxDrop),
+        diff: maxDrop,
         tagline: maxDrop > 0
-          ? `Caiu -${maxDrop} ${maxDrop === 1 ? "posição" : "posições"} no acumulado. Foco no mercado para a próxima rodada!`
+          ? `Caiu -${maxDrop} ${maxDrop === 1 ? "posição" : "posições"} no acumulado. ${selectedRound>=38?"Temporada encerrada.":"Variação em relação à rodada anterior."}`
           : "Amargou desgaste de elenco nesta rodada."
-      }
+      } : null
     };
   }, [teams, selectedRound]);
 
-  const hasData = teams.length > 0;
+  const hasData = teams.length === 50 && teams.every(t=>finiteScore(t.scores[selectedRound]));
 
   return (
     <div className="space-y-8 animate-fadeIn text-white">
@@ -309,6 +275,7 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
         />
       </div>
 
+      {isSpecialRound(selectedRound)&&<SpecialRoundResults teams={teams} round={selectedRound}/>}
       {hasData && roundMitoAndLanterna.mito ? (
         <div className="space-y-8">
           {/* Bento Grid - 6 Premium Cards */}
@@ -320,12 +287,12 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
               <div className="flex justify-between items-start gap-2 relative z-10 w-full mb-3">
                 <span className="text-slate-200 text-xs font-display font-black tracking-wide uppercase flex items-center gap-1">
                   <Sparkles className="w-4 h-4 text-gold animate-pulse" />
-                  Mito da Rodada
+                  {isSpecialRound(selectedRound)?"Maior pontuador da Rodada Especial":"Mito da Rodada"}
                 </span>
                 
                 {/* Golden Premium Badge */}
                 <span className="bg-gold text-charcoal-dark font-display font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-md border border-[#ffffff]/20 flex items-center shrink-0">
-                  🏆 R$ 50,00
+                  {isSpecialRound(selectedRound)?"Top 10 premiado":`🏆 ${money2026(FINANCE_2026.mito)}`}
                 </span>
               </div>
 
@@ -391,7 +358,7 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
               <div className="flex justify-between items-start gap-2 relative z-10 w-full mb-3">
                 <span className="text-slate-200 text-xs font-display font-black tracking-wide uppercase flex items-center gap-1.5">
                   <Award className="w-4 h-4 text-gold mb-0.5" />
-                  Líder do Campeonato
+                  {selectedRound===38?"Líder final da Geral · apurado":"Líder do Campeonato"}
                 </span>
                 <span className="text-[8px] bg-gold/10 text-gold border border-gold/20 px-2 py-0.5 rounded font-black font-mono uppercase tracking-wider">
                   👑 Geral
@@ -426,10 +393,10 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
               <div className="flex justify-between items-start gap-2 relative z-10 w-full mb-3">
                 <span className="text-slate-200 text-xs font-display font-black tracking-wide uppercase flex items-center gap-1.5">
                   <Flame className="w-4 h-4 text-orange-400" />
-                  Líder do Mês ({monthlyLeader.monthName})
+                  {isSpecialRound(selectedRound)?`Rodada Especial R${selectedRound}`:`${monthlyLeader.isCompleted?"Resultado final":"Líder"} do mês (${monthlyLeader.monthName})`}
                 </span>
                 <span className="text-[8px] bg-orange-400/10 text-orange-400 border border-orange-400/25 px-2 py-0.5 rounded font-black font-mono uppercase tracking-wider">
-                  {monthlyLeader.isCompleted ? "🏆 Campeão do Mês" : `📅 ${monthlyLeader.roundsCount}/${monthlyLeader.totalRounds} Rodadas`}
+                  {isSpecialRound(selectedRound)?"10 primeiros colocados":monthlyLeader.isCompleted ? "🏆 Resultado apurado" : `📅 ${monthlyLeader.roundsCount}/${monthlyLeader.totalRounds} Rodadas`}
                 </span>
               </div>
 
@@ -451,7 +418,7 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
                   </div>
                 </>
               ) : (
-                <p className="text-slate-400 text-xs my-4">Sem dados</p>
+                <p className="text-slate-400 text-xs my-4">{isSpecialRound(selectedRound)?"Os dez primeiros desta rodada constam do quadro da Rodada Especial acima.":"Sem dados"}</p>
               )}
             </div>
 
@@ -642,7 +609,7 @@ export default function Destaques({ teams, currentRound }: DestaquesProps) {
                 {/* Micro instructions / tips */}
                 <div className="bg-[#121212]/40 rounded-lg p-3 border border-gold/10 text-center mt-3">
                   <p className="text-[10px] text-slate-400 font-mono">
-                    💡 <span className="text-gold font-bold">Dica de escalação:</span> O patrimônio total influencia diretamente a sua capacidade de escalar novos "Mitos" no segundo turno da Copa! Valorize sua carteira.
+                    📊 <span className="text-gold font-bold">Histórico da temporada:</span> Consulte as rodadas anteriores e acompanhe os dados registrados de cada clube.
                   </p>
                 </div>
 

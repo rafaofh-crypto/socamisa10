@@ -6,6 +6,7 @@ interface SyncStatusProps {
   syncTimestamp: string;
   source: "API" | "FALLBACK";
   isSyncing: boolean;
+  seasonComplete?: boolean;
   onSyncTrigger?: () => void;
 }
 
@@ -14,7 +15,8 @@ export default function SyncStatus({
   syncTimestamp,
   source,
   isSyncing,
-  onSyncTrigger
+  onSyncTrigger,
+  seasonComplete=false
 }: SyncStatusProps) {
   const isFallback = source === "FALLBACK";
 
@@ -32,7 +34,7 @@ export default function SyncStatus({
 
           <div className="p-1 px-2 rounded text-[9px] font-mono font-bold flex items-center gap-1 uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Mercado Aberto - Rodada 18</span>
+            <span>{seasonComplete?"R38 apurada · temporada encerrada":"Histórico até R"+currentRound}</span>
           </div>
         </div>
         <h2 className="text-2xl font-black tracking-tight font-display text-white mt-1.5 uppercase">Série A Fantasy</h2>

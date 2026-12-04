@@ -11,7 +11,7 @@ export interface CartolaTeam {
 }
 
 export const MONTH_TO_ROUNDS: Record<string, number[]> = {
-  "Janeiro": [1],
+  "Janeiro": [],
   "Fevereiro": [2, 3, 4],
   "Março": [5, 6, 7, 8],
   "Abril": [9, 10, 11, 12, 13],
@@ -22,7 +22,7 @@ export const MONTH_TO_ROUNDS: Record<string, number[]> = {
   "Setembro": [26, 27, 28],
   "Outubro": [29, 30, 31, 32, 33],
   "Novembro": [34, 35, 36, 37],
-  "Dezembro": [38]
+  "Dezembro": []
 };
 
 const SHIELD_COLORS = [

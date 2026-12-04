@@ -1,3 +1,4 @@
+import {finiteScore,observedPatrimonio} from '../services/season2026';
 import React, { useState, useMemo } from "react";
 import { Calendar, ChevronDown, Info, Award, Coins } from "lucide-react";
 import { CartolaTeam, MONTH_TO_ROUNDS } from "../services/cartollaApi";
@@ -13,23 +14,6 @@ const ALL_MONTHS = [
   "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", 
   "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
 ];
-
-const getVariation = (teamId: string, month: string) => {
-  const numId = Number(teamId.replace("team_", "")) || 0;
-  const monthCode = month.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const hash = (numId * 17 + monthCode) % 11; // ranges 0 to 10
-  
-  if (hash === 0 || hash === 5) {
-    return { type: "stable", text: "-" };
-  }
-  if (hash % 2 === 0) {
-    const val = (hash % 6) + 1;
-    return { type: "up", text: `↑ ${val}`, value: val };
-  } else {
-    const val = (hash % 5) + 1;
-    return { type: "down", text: `↓ ${val}`, value: val };
-  }
-};
 
 export default function Mensal({ teams, currentRound }: MensalProps) {
   const [selectedMonth, setSelectedMonth] = useState<string>(() => {
@@ -63,6 +47,7 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
   }, [selectedMonth, currentRound]);
 
   const isFutureMonth = monthRounds.length === 0;
+  const hasCompleteMonth=teams.length===50 && monthRounds.every(r=>teams.every(t=>finiteScore(t.scores[r])));
 
   // Monthly standings
   const monthlyStandings = useMemo(() => {
@@ -97,8 +82,8 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
     let counts = 0;
     teams.forEach((t) => {
       monthRounds.forEach((r) => {
-        const score = t.scores[r] || 0;
-        if (score > 0) {
+        const score = t.scores[r];
+        if (finiteScore(score)) {
           totalScore += score;
           counts++;
         }
@@ -116,36 +101,17 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
     };
   }, [monthlyStandings, monthRounds, isFutureMonth, teams]);
 
-  // Monthly appreciation (Maior Patrimônio do Mês)
-  const monthlyAppreciation = useMemo(() => {
-    return teams.map(t => {
-      let base = 5 + (Number(t.id.replace("team_", "")) || 4) % 12;
-      const charSum = selectedMonth.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-      base = base + (charSum % 7);
-      
-      let valuation = base * 0.95;
-      if (t.owner === "José Bereta" || t.name === "JBERETTA") {
-        valuation = 18.45;
-      }
-      return {
-        ...t,
-        valuation: Number(valuation.toFixed(2))
-      };
-    }).sort((a, b) => b.valuation - a.valuation);
-  }, [teams, selectedMonth]);
-
-  const bestPatrimonio = useMemo(() => {
-    if (isFutureMonth || monthlyAppreciation.length === 0) {
-      return { name: "-", owner: "-", valuation: "+ C$ 0.00", shieldUrl: "" };
-    }
-    const top = monthlyAppreciation[0];
-    return {
-      name: top.name,
-      owner: top.owner,
-      valuation: `+ C$ ${top.valuation.toFixed(2)}`,
-      shieldUrl: top.shieldUrl || ""
-    };
-  }, [monthlyAppreciation, isFutureMonth]);
+  const previousMonthRanks=useMemo(()=>{
+    const maxRound=monthRounds.length?Math.max(...monthRounds):0;
+    const rs=monthRounds.filter(r=>r<maxRound);
+    if(!rs.length || !teams.every(t=>rs.every(r=>finiteScore(t.scores[r]))))return new Map<string,number>();
+    return new Map(teams.map(t=>({id:t.id,name:t.name,points:rs.reduce((a,r)=>a+Math.round(t.scores[r]*100),0)})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name)).map((t,j)=>[t.id,j+1]));
+  },[teams,monthRounds]);
+  const bestPatrimonio=useMemo(()=>{
+    const last=monthRounds.length?Math.max(...monthRounds):0;
+    const values=teams.flatMap(t=>{const value=observedPatrimonio(t,last);return value===null?[]:[{team:t,value}];}).sort((a,b)=>b.value-a.value||a.team.name.localeCompare(b.team.name));
+    return values.length?{name:values[0].team.name,owner:values[0].team.owner,valuation:'C$ '+values[0].value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),shieldUrl:values[0].team.shieldUrl}:{name:'-',owner:'',valuation:'Não informado',shieldUrl:''};
+  },[teams,monthRounds]);
 
   return (
     <div className="space-y-6 animate-fadeIn text-white">
@@ -174,7 +140,7 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
 
           {isDropdownOpen && (
             <div className="absolute right-0 top-full mt-2 w-full max-h-60 overflow-y-auto rounded-xl bg-charcoal-dark border border-[#ff6b35]/20 shadow-2xl z-25 divide-y divide-[#ff6b35]/10">
-              {ALL_MONTHS.map((m) => {
+              {ALL_MONTHS.filter(m=>(MONTH_TO_ROUNDS[m]||[]).length>0).map((m) => {
                 const totalRoundsCount = (MONTH_TO_ROUNDS[m] || []).length;
                 const playedRoundsCount = (MONTH_TO_ROUNDS[m] || []).filter(r => r <= currentRound).length;
 
@@ -199,11 +165,13 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
         </div>
       </div>
 
+      <p className="text-xs text-slate-400 rounded-xl border border-white/10 p-3">Março a novembro: nove mensais com premiação financeira. Fevereiro permanece como quadro esportivo histórico, sem prêmio em dinheiro. R1 e R38 são Rodadas Especiais com dez premiados. Não há campeonato mensal de janeiro ou dezembro em 2026.</p>
+
       {/* Timeline Section */}
       <div className="p-4 glass-effect rounded-2xl bg-charcoal-dark/30">
         <h4 className="text-xs font-display font-bold uppercase text-slate-400 tracking-wider mb-2">Cronograma de Rodadas do Brasileirão 2026</h4>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-9 gap-2">
-          {ALL_MONTHS.map((m) => {
+          {ALL_MONTHS.filter(m=>(MONTH_TO_ROUNDS[m]||[]).length>0).map((m) => {
             const rounds = MONTH_TO_ROUNDS[m] || [];
             const active = selectedMonth === m;
             const hasRounds = rounds.length > 0;
@@ -235,10 +203,10 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
       </div>
 
       {/* Monthly Stats */}
-      {!isFutureMonth ? (
+      {!isFutureMonth && hasCompleteMonth ? (
         <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
           <div className="glass-effect rounded-2xl p-5 border-t border-t-[#ff6b35]">
-            <h4 className="text-slate-400 text-[10px] font-mono uppercase tracking-widest font-black">Campeão Mensal ({selectedMonth})</h4>
+            <h4 className="text-slate-400 text-[10px] font-mono uppercase tracking-widest font-black">{(MONTH_TO_ROUNDS[selectedMonth]||[]).every(r=>r<=currentRound)?"Resultado final":"Líder parcial"} ({selectedMonth})</h4>
             <div className="mt-3">
               <h5 className="font-mono text-2xl font-black text-white">{monthlyStats.bestSum.toFixed(2)} pts</h5>
               <p className="text-xs text-slate-200 mt-1 line-clamp-1">🥇 {monthlyStats.bestTeam}</p>
@@ -265,7 +233,7 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
             <div className="absolute right-2 bottom-2 text-white/5 pointer-events-none">
               <Coins className="w-16 h-16" />
             </div>
-            <h4 className="text-[#ff6b35] text-[10px] font-mono uppercase tracking-widest font-black">MAIOR PATRIMÔNIO (MÊS)</h4>
+            <h4 className="text-[#ff6b35] text-[10px] font-mono uppercase tracking-widest font-black">MAIOR PATRIMÔNIO NO FIM DO RECORTE</h4>
             <div className="mt-3">
               <h5 className="font-mono text-2xl font-black text-[#ff6b35]">{bestPatrimonio.valuation}</h5>
               <p className="text-xs text-slate-200 mt-1 line-clamp-1">🏦 {bestPatrimonio.name} ({bestPatrimonio.owner})</p>
@@ -276,16 +244,16 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
         <div className="p-8 bg-charcoal-dark/20 border border-[#ff6b35]/15 rounded-2xl flex flex-col items-center justify-center text-center gap-3">
           <Info className="w-8 h-8 text-[#ff6b35] opacity-60 animate-pulse" />
           <div>
-            <h4 className="font-display font-bold text-sm text-slate-200 uppercase tracking-widest">Nenhuma Rodada Ocorrida</h4>
+            <h4 className="font-display font-bold text-sm text-slate-200 uppercase tracking-widest">Dados do recorte indisponíveis</h4>
             <p className="text-xs text-slate-400 mt-1 max-w-sm">
-              O mês de {selectedMonth} não possui rodadas finalizadas no Brasileirão 2026 até o momento.
+              As pontuações de {selectedMonth} ainda não estão completas neste recorte. Nenhuma ausência foi preenchida como zero.
             </p>
           </div>
         </div>
       )}
 
       {/* Monthly Standings and Sharing */}
-      {!isFutureMonth && (
+      {!isFutureMonth && hasCompleteMonth && (
         <div className="space-y-8">
           {/* Social sharing card generator - Full Width (Featured Above) */}
           <div className="w-full">
@@ -310,10 +278,10 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
               <div className="p-5 border-b border-white/5 bg-charcoal-dark/30 flex justify-between items-center">
                 <div>
                   <h3 className="font-display font-bold text-sm uppercase tracking-wider text-slate-200">
-                    Liderança da Recopa de {selectedMonth}
+                    Classificação de {selectedMonth}
                   </h3>
                   <p className="text-[11px] text-slate-450 mt-0.5">
-                    Rendimento exclusivo do mês civil. Apenas rodadas: {monthRounds.map(r => `R${r}`).join(", ")}
+                    Recorte oficial da competição. Apenas rodadas: {monthRounds.map(r => `R${r}`).join(", ")}
                   </p>
                 </div>
                 <span className="text-[9px] bg-[#ff6b35]/10 border border-[#ff6b35]/20 px-3 py-1 font-mono rounded text-[#ff6b35] uppercase font-bold">
@@ -334,7 +302,8 @@ export default function Mensal({ teams, currentRound }: MensalProps) {
                   <tbody className="divide-y divide-white/5 text-slate-350">
                     {monthlyStandings.map((t, idx) => {
                       const isTop3 = idx < 3;
-                      const variation = getVariation(t.id, selectedMonth);
+                      const delta=previousMonthRanks.has(t.id)?previousMonthRanks.get(t.id)!-(idx+1):0;
+                      const variation={type:delta>0?"up":delta<0?"down":"stable",value:Math.abs(delta)};
 
                       return (
                         <tr key={t.id} className="hover:bg-white/3 transition">

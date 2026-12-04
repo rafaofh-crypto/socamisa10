@@ -1,3 +1,4 @@
+import {awardLabel2026} from '../services/finance2026';
 import React from "react";
 import TeamShield from "./TeamShield";
 import { Award, Sparkles, Trophy, Calendar, Coins, ArrowUpRight } from "lucide-react";
@@ -34,7 +35,7 @@ export default function MonthlySocialCard({
 }: MonthlySocialCardProps) {
 
   // Monthly Cash Prizes configs (Top 3 of the month)
-  const MONTHLY_GOLDEN_AWARDS = ["R$ 130,00", "R$ 90,00", "R$ 70,00"];
+  const MONTHLY_GOLDEN_AWARDS = [1,2,3].map(rank=>awardLabel2026('mensal-'+monthName.toLowerCase(),rank));
 
   // Get top 3 of the month
   const top1 = standings[0];
@@ -71,7 +72,7 @@ export default function MonthlySocialCard({
             Consolidação do Mês de {monthName}
           </div>
           <h3 className="font-display font-black text-xl text-white uppercase tracking-tight">
-            Premiações Recopa Mensal
+            Pódio esportivo mensal
           </h3>
           <p className="text-xs text-slate-400">
             Faturamento acumulado decorrente das rodadas {monthRounds.join(", ")}.

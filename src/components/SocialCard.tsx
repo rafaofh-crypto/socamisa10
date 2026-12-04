@@ -29,11 +29,11 @@ export default function SocialCard({
   recordeRound
 }: SocialCardProps) {
 
-  const recTeamName = recordeTeam?.name || "Floripamengao";
-  const recTeamOwner = recordeTeam?.owner || "Dyego";
-  const recShieldUrl = recordeTeam?.shieldUrl || "/escudos/Floripamengao.avif";
-  const recPoints = recordeValue !== undefined ? recordeValue : 138.12;
-  const recRoundNum = recordeRound || 13;
+  const recTeamName = recordeTeam?.name || "Não informado";
+  const recTeamOwner = recordeTeam?.owner || "";
+  const recShieldUrl = recordeTeam?.shieldUrl || "";
+  const recPoints = recordeValue !== undefined ? recordeValue : null;
+  const recRoundNum = recordeRound ?? null;
 
   // Dynamic Font Scaling helper to prevent text breaks or overflow for names > 16 chars
   const getFontSizeClass = (name: string) => {

@@ -1,0 +1,3330 @@
+{
+  "abedao": {
+    "m10": {
+      "groups": [
+        "D"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M63",
+          "opponent": "Tainha Ovada FC",
+          "own": 69.29,
+          "opp": 117.73
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            56.1,
+            86.42
+          ],
+          "opponentLegs": [
+            62.89,
+            95.67
+          ],
+          "ownTotal": 142.52,
+          "opponentTotal": 158.56,
+          "margin": -16.04,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "abedaozinho": {
+    "m10": {
+      "groups": [
+        "K"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "ribeiro-copeiro-84-f-c",
+          "opponent": "Ribeiro Copeiro 84 F.C",
+          "ownLegs": [
+            101.45,
+            91.67
+          ],
+          "opponentLegs": [
+            46.6,
+            62.62
+          ],
+          "ownTotal": 193.12,
+          "opponentTotal": 109.22,
+          "margin": 83.9,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "rolo-compressor-4lib",
+          "opponent": "Rolo Compressor 4Lib",
+          "ownLegs": [
+            104.26,
+            110.93
+          ],
+          "opponentLegs": [
+            106.16,
+            115.23
+          ],
+          "ownTotal": 215.19,
+          "opponentTotal": 221.39,
+          "margin": -6.2,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "avahy-costa-da-lagoa": {
+    "m10": {
+      "groups": [
+        "I"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "fernandoguinho",
+          "opponent": "Fernandoguinho",
+          "ownLegs": [
+            35.49,
+            71.15
+          ],
+          "opponentLegs": [
+            50.79,
+            95.67
+          ],
+          "ownTotal": 106.64,
+          "opponentTotal": 146.46,
+          "margin": -39.82,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "avaih-f-c": {
+    "m10": {
+      "groups": [
+        "H"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M49",
+          "opponent": "Everton UltraMaratonista F.C",
+          "own": 105.93,
+          "opp": 106.15
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            117.16,
+            114.53
+          ],
+          "opponentLegs": [
+            124.64,
+            116.43
+          ],
+          "ownTotal": 231.69,
+          "opponentTotal": 241.07,
+          "margin": -9.38,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "barbeariadc": {
+    "m10": {
+      "groups": [
+        "I"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "jammes-rodriguez",
+          "opponent": "Jammes Rodriguez",
+          "ownLegs": [
+            34.59,
+            87.87
+          ],
+          "opponentLegs": [
+            74.44,
+            76.97
+          ],
+          "ownTotal": 122.46,
+          "opponentTotal": 151.41,
+          "margin": -28.95,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "brazzers-mkl-fc": {
+    "m10": {
+      "groups": [],
+      "games": [],
+      "status": "Fora da fase de grupos"
+    },
+    "b10": {
+      "status": "Eliminado na repescagem",
+      "games": [],
+      "count": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "c-r-pirika": {
+    "m10": {
+      "groups": [
+        "L"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M53",
+          "opponent": "Pretinho99 F.C",
+          "own": 110.35,
+          "opp": 117.53
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "crf-galo",
+          "opponent": "CRF GALO",
+          "ownLegs": [
+            112.46,
+            117.03
+          ],
+          "opponentLegs": [
+            108.24,
+            92.15
+          ],
+          "ownTotal": 229.49,
+          "opponentTotal": 200.39,
+          "margin": 29.1,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "tainha-ovada-fc",
+          "opponent": "Tainha Ovada FC",
+          "ownLegs": [
+            92.49,
+            88.45
+          ],
+          "opponentLegs": [
+            102.29,
+            93.56
+          ],
+          "ownTotal": 180.94,
+          "opponentTotal": 195.85,
+          "margin": -14.91,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "camisa-pesada-sa": {
+    "m10": {
+      "groups": [
+        "K"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M54",
+          "opponent": "Rolo Compressor 4Lib",
+          "own": 120.03,
+          "opp": 119.93
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M85",
+          "opponent": "Pretinho99 F.C",
+          "own": 87.9,
+          "opp": 73.91
+        },
+        {
+          "phase": "Quartas",
+          "code": "M92",
+          "opponent": "Chinchila cabeçuda",
+          "own": 77.14,
+          "opp": 76.84
+        },
+        {
+          "phase": "Semifinal",
+          "code": "M98",
+          "opponent": "Dois Vizinhos SA",
+          "own": 67.07,
+          "opp": 81.37
+        },
+        {
+          "phase": "Terceiro",
+          "code": "M102",
+          "opponent": "Monges tibetanos FC",
+          "own": 132.96,
+          "opp": 113.86
+        }
+      ],
+      "status": "3º homologado"
+    },
+    "b10": {
+      "status": "3º homologado",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "lendinhaxx-fc",
+          "opponent": "lendinhaxx fc",
+          "ownLegs": [
+            132.96,
+            110.83
+          ],
+          "opponentLegs": [
+            95.56,
+            116.88
+          ],
+          "ownTotal": 243.79,
+          "opponentTotal": 212.44,
+          "margin": 31.35,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "dudumathias-fc",
+          "opponent": "DuduMathias FC",
+          "ownLegs": [
+            87.49,
+            102.91
+          ],
+          "opponentLegs": [
+            78.84,
+            90.51
+          ],
+          "ownTotal": 190.4,
+          "opponentTotal": 169.35,
+          "margin": 21.05,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "ninja-do-ocidente",
+          "opponent": "NINJA DO OCIDENTE",
+          "ownLegs": [
+            85.51,
+            99.45
+          ],
+          "opponentLegs": [
+            63.82,
+            97.2
+          ],
+          "ownTotal": 184.96,
+          "opponentTotal": 161.02,
+          "margin": 23.94,
+          "won": true
+        },
+        {
+          "phase": "Semifinal",
+          "rounds": [
+            35,
+            36
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            62.59,
+            82.73
+          ],
+          "opponentLegs": [
+            66.69,
+            95.31
+          ],
+          "ownTotal": 145.32,
+          "opponentTotal": 162.0,
+          "margin": -16.68,
+          "won": false
+        },
+        {
+          "phase": "Terceiro",
+          "rounds": [
+            37
+          ],
+          "opponentId": "pretinho99-f-c",
+          "opponent": "Pretinho99 F.C",
+          "ownLegs": [
+            99.46
+          ],
+          "opponentLegs": [
+            83.66
+          ],
+          "ownTotal": 99.46,
+          "opponentTotal": 83.66,
+          "margin": 15.8,
+          "won": true
+        }
+      ],
+      "count": 9,
+      "wins": 6,
+      "losses": 3
+    }
+  },
+  "campecheiro-futz": {
+    "m10": {
+      "groups": [
+        "F"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "dudumathias-fc",
+          "opponent": "DuduMathias FC",
+          "ownLegs": [
+            25.9,
+            87.07
+          ],
+          "opponentLegs": [
+            67.29,
+            75.37
+          ],
+          "ownTotal": 112.97,
+          "opponentTotal": 142.66,
+          "margin": -29.69,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "capita-buske": {
+    "m10": {
+      "groups": [
+        "H"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M62",
+          "opponent": "Mazanza Futebol Clube",
+          "own": 77.49,
+          "opp": 76.3
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M93",
+          "opponent": "marixco fc",
+          "own": 90,
+          "opp": 87.4
+        },
+        {
+          "phase": "Quartas",
+          "code": "M96",
+          "opponent": "Tainha Ovada FC",
+          "own": 71.25,
+          "opp": 71.94
+        }
+      ],
+      "status": "Eliminado em Quartas"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "crf-galo",
+          "opponent": "CRF GALO",
+          "ownLegs": [
+            71.25,
+            68.58
+          ],
+          "opponentLegs": [
+            79.89,
+            75.87
+          ],
+          "ownTotal": 139.83,
+          "opponentTotal": 155.76,
+          "margin": -15.93,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "carlao07": {
+    "m10": {
+      "groups": [
+        "L"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M59",
+          "opponent": "FURACÃO K7 FC",
+          "own": 102.83,
+          "opp": 101.73
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M91",
+          "opponent": "Rivers of Babylon",
+          "own": 72.4,
+          "opp": 78.31
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Quartas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "teampimenta",
+          "opponent": "TeamPimenta",
+          "ownLegs": [
+            85.76,
+            95.77
+          ],
+          "opponentLegs": [
+            62.89,
+            93.1
+          ],
+          "ownTotal": 181.53,
+          "opponentTotal": 155.99,
+          "margin": 25.54,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "chinchila-cabecuda",
+          "opponent": "Chinchila cabeçuda",
+          "ownLegs": [
+            148.81,
+            117.13
+          ],
+          "opponentLegs": [
+            81.87,
+            94.39
+          ],
+          "ownTotal": 265.94,
+          "opponentTotal": 176.26,
+          "margin": 89.68,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "dois-vizinhos-sa",
+          "opponent": "Dois Vizinhos SA",
+          "ownLegs": [
+            100.84,
+            87.05
+          ],
+          "opponentLegs": [
+            89.04,
+            78.16
+          ],
+          "ownTotal": 187.89,
+          "opponentTotal": 167.2,
+          "margin": 20.69,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "pretinho99-f-c",
+          "opponent": "Pretinho99 F.C",
+          "ownLegs": [
+            56.21,
+            96.8
+          ],
+          "opponentLegs": [
+            96.81,
+            113.5
+          ],
+          "ownTotal": 153.01,
+          "opponentTotal": 210.31,
+          "margin": -57.3,
+          "won": false
+        }
+      ],
+      "count": 8,
+      "wins": 6,
+      "losses": 2
+    }
+  },
+  "casquinha-ec": {
+    "m10": {
+      "groups": [
+        "G"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M55",
+          "opponent": "LENOCH 'N' ROLL",
+          "own": 93.69,
+          "opp": 103.55
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "futcafa",
+          "opponent": "Futcafa",
+          "ownLegs": [
+            50.79,
+            96.47
+          ],
+          "opponentLegs": [
+            76.9,
+            85.67
+          ],
+          "ownTotal": 147.26,
+          "opponentTotal": 162.57,
+          "margin": -15.31,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "chinchila-cabecuda": {
+    "m10": {
+      "groups": [
+        "H"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M56",
+          "opponent": "GD LOMEUSC",
+          "own": 105.23,
+          "opp": 87.68
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M87",
+          "opponent": "LENOCH 'N' ROLL",
+          "own": 82.31,
+          "opp": 78.2
+        },
+        {
+          "phase": "Quartas",
+          "code": "M92",
+          "opponent": "Camisa Pesada SA",
+          "own": 76.84,
+          "opp": 77.14
+        }
+      ],
+      "status": "Eliminado em Quartas"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "carlao07",
+          "opponent": "Carlao07",
+          "ownLegs": [
+            81.87,
+            94.39
+          ],
+          "opponentLegs": [
+            148.81,
+            117.13
+          ],
+          "ownTotal": 176.26,
+          "opponentTotal": 265.94,
+          "margin": -89.68,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "crf-galo": {
+    "m10": {
+      "groups": [
+        "C"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M64",
+          "opponent": "Floripamengao",
+          "own": 98.5,
+          "opp": 84.8
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M95",
+          "opponent": "Tainha Ovada FC",
+          "own": 81.31,
+          "opp": 100
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "capita-buske",
+          "opponent": "capita Buske",
+          "ownLegs": [
+            79.89,
+            75.87
+          ],
+          "opponentLegs": [
+            71.25,
+            68.58
+          ],
+          "ownTotal": 155.76,
+          "opponentTotal": 139.83,
+          "margin": 15.93,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "c-r-pirika",
+          "opponent": "C.R.Pirika",
+          "ownLegs": [
+            108.24,
+            92.15
+          ],
+          "opponentLegs": [
+            112.46,
+            117.03
+          ],
+          "ownTotal": 200.39,
+          "opponentTotal": 229.49,
+          "margin": -29.1,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "dedeyy-fc": {
+    "m10": {
+      "groups": [
+        "H"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "fernandoguinho",
+          "opponent": "Fernandoguinho",
+          "ownLegs": [
+            93.22,
+            73.43
+          ],
+          "opponentLegs": [
+            115.43,
+            93.39
+          ],
+          "ownTotal": 166.65,
+          "opponentTotal": 208.82,
+          "margin": -42.17,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "delirio-futebol-e-festa": {
+    "m10": {
+      "groups": [
+        "A"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "lenoch-n-roll",
+          "opponent": "LENOCH 'N' ROLL",
+          "ownLegs": [
+            66.19,
+            96.47
+          ],
+          "opponentLegs": [
+            59.54,
+            94.27
+          ],
+          "ownTotal": 162.66,
+          "opponentTotal": 153.81,
+          "margin": 8.85,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "dois-vizinhos-sa",
+          "opponent": "Dois Vizinhos SA",
+          "ownLegs": [
+            96.45,
+            82.38
+          ],
+          "opponentLegs": [
+            117.68,
+            77.48
+          ],
+          "ownTotal": 178.83,
+          "opponentTotal": 195.16,
+          "margin": -16.33,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 3,
+      "losses": 1
+    }
+  },
+  "dida82-fc": {
+    "m10": {
+      "groups": [
+        "J"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Quartas",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "onodi-floripa",
+          "opponent": "Onodi Floripa",
+          "ownLegs": [
+            110.46,
+            114.63
+          ],
+          "opponentLegs": [
+            110.15,
+            77.61
+          ],
+          "ownTotal": 225.09,
+          "opponentTotal": 187.76,
+          "margin": 37.33,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "jammes-rodriguez",
+          "opponent": "Jammes Rodriguez",
+          "ownLegs": [
+            87.09,
+            87.31
+          ],
+          "opponentLegs": [
+            82.29,
+            78.75
+          ],
+          "ownTotal": 174.4,
+          "opponentTotal": 161.04,
+          "margin": 13.36,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "everton-ultramaratonista-f-c",
+          "opponent": "Everton UltraMaratonista F.C",
+          "ownLegs": [
+            84.21,
+            103.7
+          ],
+          "opponentLegs": [
+            94.61,
+            108.95
+          ],
+          "ownTotal": 187.91,
+          "opponentTotal": 203.56,
+          "margin": -15.65,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 4,
+      "losses": 2
+    }
+  },
+  "diferencial-f-c": {
+    "m10": {
+      "groups": [
+        "E"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M52",
+          "opponent": "Sovaco da Pantera",
+          "own": 118.8,
+          "opp": 84.84
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M83",
+          "opponent": "Dois Vizinhos SA",
+          "own": 91.46,
+          "opp": 101.21
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "futcafa",
+          "opponent": "Futcafa",
+          "ownLegs": [
+            99.06,
+            90.39
+          ],
+          "opponentLegs": [
+            123.36,
+            94.78
+          ],
+          "ownTotal": 189.45,
+          "opponentTotal": 218.14,
+          "margin": -28.69,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "dique-sc": {
+    "m10": {
+      "groups": [
+        "G"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "floripamengao",
+          "opponent": "Floripamengao",
+          "ownLegs": [
+            74.06,
+            99.65
+          ],
+          "opponentLegs": [
+            81.76,
+            72.72
+          ],
+          "ownTotal": 173.71,
+          "opponentTotal": 154.48,
+          "margin": 19.23,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "tainha-ovada-fc",
+          "opponent": "Tainha Ovada FC",
+          "ownLegs": [
+            55.61,
+            64.98
+          ],
+          "opponentLegs": [
+            119.86,
+            115.23
+          ],
+          "ownTotal": 120.59,
+          "opponentTotal": 235.09,
+          "margin": -114.5,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 1,
+      "losses": 3
+    }
+  },
+  "dois-vizinhos-sa": {
+    "m10": {
+      "groups": [
+        "C"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M51",
+          "opponent": "lendinhaxx fc",
+          "own": 120.24,
+          "opp": 64.99
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M83",
+          "opponent": "DIFERENCIAL F.C.",
+          "own": 101.21,
+          "opp": 91.46
+        },
+        {
+          "phase": "Quartas",
+          "code": "M90",
+          "opponent": "DuduMathias FC",
+          "own": 81.99,
+          "opp": 67.29
+        },
+        {
+          "phase": "Semifinal",
+          "code": "M98",
+          "opponent": "Camisa Pesada SA",
+          "own": 81.37,
+          "opp": 67.07
+        },
+        {
+          "phase": "Final",
+          "code": "M101",
+          "opponent": "Tainha Ovada FC",
+          "own": 117.68,
+          "opp": 119.86
+        }
+      ],
+      "status": "Vice homologado"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "delirio-futebol-e-festa",
+          "opponent": "Delirio Futebol e Festa",
+          "ownLegs": [
+            117.68,
+            77.48
+          ],
+          "opponentLegs": [
+            96.45,
+            82.38
+          ],
+          "ownTotal": 195.16,
+          "opponentTotal": 178.83,
+          "margin": 16.33,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "carlao07",
+          "opponent": "Carlao07",
+          "ownLegs": [
+            89.04,
+            78.16
+          ],
+          "opponentLegs": [
+            100.84,
+            87.05
+          ],
+          "ownTotal": 167.2,
+          "opponentTotal": 187.89,
+          "margin": -20.69,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 1,
+      "losses": 3
+    }
+  },
+  "dudumathias-fc": {
+    "m10": {
+      "groups": [
+        "D"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M50",
+          "opponent": "Gui FiFla",
+          "own": 103.68,
+          "opp": 83.23
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M81",
+          "opponent": "Everton UltraMaratonista F.C",
+          "own": 87.16,
+          "opp": 73.31
+        },
+        {
+          "phase": "Quartas",
+          "code": "M90",
+          "opponent": "Dois Vizinhos SA",
+          "own": 67.29,
+          "opp": 81.99
+        }
+      ],
+      "status": "Eliminado em Quartas"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "campecheiro-futz",
+          "opponent": "campecheiro_futz",
+          "ownLegs": [
+            67.29,
+            75.37
+          ],
+          "opponentLegs": [
+            25.9,
+            87.07
+          ],
+          "ownTotal": 142.66,
+          "opponentTotal": 112.97,
+          "margin": 29.69,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "monges-tibetanos-fc",
+          "opponent": "Monges tibetanos FC",
+          "ownLegs": [
+            98.7,
+            116.53
+          ],
+          "opponentLegs": [
+            113.86,
+            87.9
+          ],
+          "ownTotal": 215.23,
+          "opponentTotal": 201.76,
+          "margin": 13.47,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "camisa-pesada-sa",
+          "opponent": "Camisa Pesada SA",
+          "ownLegs": [
+            78.84,
+            90.51
+          ],
+          "opponentLegs": [
+            87.49,
+            102.91
+          ],
+          "ownTotal": 169.35,
+          "opponentTotal": 190.4,
+          "margin": -21.05,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 2,
+      "losses": 4
+    }
+  },
+  "e-c-cascalho": {
+    "m10": {
+      "groups": [
+        "B"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado na repescagem",
+      "games": [],
+      "count": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  },
+  "everton-ultramaratonista-f-c": {
+    "m10": {
+      "groups": [
+        "A"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M49",
+          "opponent": "Avaih F C",
+          "own": 106.15,
+          "opp": 105.93
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M81",
+          "opponent": "DuduMathias FC",
+          "own": 73.31,
+          "opp": 87.16
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Campeão homologado",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "kaka-f-c",
+          "opponent": "kaka F C",
+          "ownLegs": [
+            125.66,
+            113.23
+          ],
+          "opponentLegs": [
+            94.36,
+            97.33
+          ],
+          "ownTotal": 238.89,
+          "opponentTotal": 191.69,
+          "margin": 47.2,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "rolo-compressor-4lib",
+          "opponent": "Rolo Compressor 4Lib",
+          "ownLegs": [
+            90.79,
+            103.16
+          ],
+          "opponentLegs": [
+            85.46,
+            88.63
+          ],
+          "ownTotal": 193.95,
+          "opponentTotal": 174.09,
+          "margin": 19.86,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "dida82-fc",
+          "opponent": "Dida82 FC",
+          "ownLegs": [
+            94.61,
+            108.95
+          ],
+          "opponentLegs": [
+            84.21,
+            103.7
+          ],
+          "ownTotal": 203.56,
+          "opponentTotal": 187.91,
+          "margin": 15.65,
+          "won": true
+        },
+        {
+          "phase": "Semifinal",
+          "rounds": [
+            35,
+            36
+          ],
+          "opponentId": "pretinho99-f-c",
+          "opponent": "Pretinho99 F.C",
+          "ownLegs": [
+            66.59,
+            89.81
+          ],
+          "opponentLegs": [
+            57.99,
+            85.09
+          ],
+          "ownTotal": 156.4,
+          "opponentTotal": 143.08,
+          "margin": 13.32,
+          "won": true
+        },
+        {
+          "phase": "Final",
+          "rounds": [
+            37
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            102.06
+          ],
+          "opponentLegs": [
+            98.26
+          ],
+          "ownTotal": 102.06,
+          "opponentTotal": 98.26,
+          "margin": 3.8,
+          "won": true
+        }
+      ],
+      "count": 9,
+      "wins": 9,
+      "losses": 0
+    }
+  },
+  "fernandoguinho": {
+    "m10": {
+      "groups": [
+        "L"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "avahy-costa-da-lagoa",
+          "opponent": "Avahy Costa da Lagoa",
+          "ownLegs": [
+            50.79,
+            95.67
+          ],
+          "opponentLegs": [
+            35.49,
+            71.15
+          ],
+          "ownTotal": 146.46,
+          "opponentTotal": 106.64,
+          "margin": 39.82,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "dedeyy-fc",
+          "opponent": "Dedeyy Fc",
+          "ownLegs": [
+            115.43,
+            93.39
+          ],
+          "opponentLegs": [
+            93.22,
+            73.43
+          ],
+          "ownTotal": 208.82,
+          "opponentTotal": 166.65,
+          "margin": 42.17,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "ninja-do-ocidente",
+          "opponent": "NINJA DO OCIDENTE",
+          "ownLegs": [
+            65.09,
+            82.41
+          ],
+          "opponentLegs": [
+            105.65,
+            66.16
+          ],
+          "ownTotal": 147.5,
+          "opponentTotal": 171.81,
+          "margin": -24.31,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 5,
+      "losses": 1
+    }
+  },
+  "figueirense-fc-o-maior": {
+    "m10": {
+      "groups": [
+        "G"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "ninja-do-ocidente",
+          "opponent": "NINJA DO OCIDENTE",
+          "ownLegs": [
+            60.29,
+            58.97
+          ],
+          "opponentLegs": [
+            88.49,
+            76.77
+          ],
+          "ownTotal": 119.26,
+          "opponentTotal": 165.26,
+          "margin": -46.0,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "floripamengao": {
+    "m10": {
+      "groups": [
+        "B"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M64",
+          "opponent": "CRF GALO",
+          "own": 84.8,
+          "opp": 98.5
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "dique-sc",
+          "opponent": "dique-sc",
+          "ownLegs": [
+            81.76,
+            72.72
+          ],
+          "opponentLegs": [
+            74.06,
+            99.65
+          ],
+          "ownTotal": 154.48,
+          "opponentTotal": 173.71,
+          "margin": -19.23,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "fortaleza-da-ilha": {
+    "m10": {
+      "groups": [
+        "J"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M60",
+          "opponent": "Rivers of Babylon",
+          "own": 81.7,
+          "opp": 96.88
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "rivers-of-babylon",
+          "opponent": "Rivers of Babylon",
+          "ownLegs": [
+            58.89,
+            82.65
+          ],
+          "opponentLegs": [
+            78.74,
+            90.87
+          ],
+          "ownTotal": 141.54,
+          "opponentTotal": 169.61,
+          "margin": -28.07,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "furacao-k7-fc": {
+    "m10": {
+      "groups": [
+        "K"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M59",
+          "opponent": "Carlao07",
+          "own": 101.73,
+          "opp": 102.83
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Vice homologado",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "abedao",
+          "opponent": "Abedao",
+          "ownLegs": [
+            62.89,
+            95.67
+          ],
+          "opponentLegs": [
+            56.1,
+            86.42
+          ],
+          "ownTotal": 158.56,
+          "opponentTotal": 142.52,
+          "margin": 16.04,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "avaih-f-c",
+          "opponent": "Avaih F C",
+          "ownLegs": [
+            124.64,
+            116.43
+          ],
+          "opponentLegs": [
+            117.16,
+            114.53
+          ],
+          "ownTotal": 241.07,
+          "opponentTotal": 231.69,
+          "margin": 9.38,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "futcafa",
+          "opponent": "Futcafa",
+          "ownLegs": [
+            91.09,
+            104.56
+          ],
+          "opponentLegs": [
+            70.1,
+            44.55
+          ],
+          "ownTotal": 195.65,
+          "opponentTotal": 114.65,
+          "margin": 81.0,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "tainha-ovada-fc",
+          "opponent": "Tainha Ovada FC",
+          "ownLegs": [
+            85.51,
+            103.4
+          ],
+          "opponentLegs": [
+            86.81,
+            93.7
+          ],
+          "ownTotal": 188.91,
+          "opponentTotal": 180.51,
+          "margin": 8.4,
+          "won": true
+        },
+        {
+          "phase": "Semifinal",
+          "rounds": [
+            35,
+            36
+          ],
+          "opponentId": "camisa-pesada-sa",
+          "opponent": "Camisa Pesada SA",
+          "ownLegs": [
+            66.69,
+            95.31
+          ],
+          "opponentLegs": [
+            62.59,
+            82.73
+          ],
+          "ownTotal": 162.0,
+          "opponentTotal": 145.32,
+          "margin": 16.68,
+          "won": true
+        },
+        {
+          "phase": "Final",
+          "rounds": [
+            37
+          ],
+          "opponentId": "everton-ultramaratonista-f-c",
+          "opponent": "Everton UltraMaratonista F.C",
+          "ownLegs": [
+            98.26
+          ],
+          "opponentLegs": [
+            102.06
+          ],
+          "ownTotal": 98.26,
+          "opponentTotal": 102.06,
+          "margin": -3.8,
+          "won": false
+        }
+      ],
+      "count": 11,
+      "wins": 9,
+      "losses": 2
+    }
+  },
+  "futcafa": {
+    "m10": {
+      "groups": [
+        "F"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "casquinha-ec",
+          "opponent": "Casquinha EC",
+          "ownLegs": [
+            76.9,
+            85.67
+          ],
+          "opponentLegs": [
+            50.79,
+            96.47
+          ],
+          "ownTotal": 162.57,
+          "opponentTotal": 147.26,
+          "margin": 15.31,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "diferencial-f-c",
+          "opponent": "DIFERENCIAL F.C.",
+          "ownLegs": [
+            123.36,
+            94.78
+          ],
+          "opponentLegs": [
+            99.06,
+            90.39
+          ],
+          "ownTotal": 218.14,
+          "opponentTotal": 189.45,
+          "margin": 28.69,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            70.1,
+            44.55
+          ],
+          "opponentLegs": [
+            91.09,
+            104.56
+          ],
+          "ownTotal": 114.65,
+          "opponentTotal": 195.65,
+          "margin": -81.0,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 3,
+      "losses": 3
+    }
+  },
+  "gd-lomeusc": {
+    "m10": {
+      "groups": [
+        "I"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M56",
+          "opponent": "Chinchila cabeçuda",
+          "own": 87.68,
+          "opp": 105.23
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "onodi-floripa",
+          "opponent": "Onodi Floripa",
+          "ownLegs": [
+            55.2,
+            88.67
+          ],
+          "opponentLegs": [
+            75.19,
+            105.12
+          ],
+          "ownTotal": 143.87,
+          "opponentTotal": 180.31,
+          "margin": -36.44,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "gui-fifla": {
+    "m10": {
+      "groups": [
+        "B"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M50",
+          "opponent": "DuduMathias FC",
+          "own": 83.23,
+          "opp": 103.68
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "sovaco-da-pantera",
+          "opponent": "Sovaco da Pantera",
+          "ownLegs": [
+            78.84,
+            70.57
+          ],
+          "opponentLegs": [
+            53.99,
+            95.47
+          ],
+          "ownTotal": 149.41,
+          "opponentTotal": 149.46,
+          "margin": -0.05,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "jammes-rodriguez": {
+    "m10": {
+      "groups": [
+        "E"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "barbeariadc",
+          "opponent": "Barbeariadc",
+          "ownLegs": [
+            74.44,
+            76.97
+          ],
+          "opponentLegs": [
+            34.59,
+            87.87
+          ],
+          "ownTotal": 151.41,
+          "opponentTotal": 122.46,
+          "margin": 28.95,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "jberetta",
+          "opponent": "JBERETTA",
+          "ownLegs": [
+            125.81,
+            112.93
+          ],
+          "opponentLegs": [
+            99.09,
+            85.23
+          ],
+          "ownTotal": 238.74,
+          "opponentTotal": 184.32,
+          "margin": 54.42,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "dida82-fc",
+          "opponent": "Dida82 FC",
+          "ownLegs": [
+            82.29,
+            78.75
+          ],
+          "opponentLegs": [
+            87.09,
+            87.31
+          ],
+          "ownTotal": 161.04,
+          "opponentTotal": 174.4,
+          "margin": -13.36,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 3,
+      "losses": 3
+    }
+  },
+  "jberetta": {
+    "m10": {
+      "groups": [
+        "I"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M57",
+          "opponent": "Real Barreiros FC",
+          "own": 110.58,
+          "opp": 102.09
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M89",
+          "opponent": "Monges tibetanos FC",
+          "own": 77.2,
+          "opp": 95.7
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "jammes-rodriguez",
+          "opponent": "Jammes Rodriguez",
+          "ownLegs": [
+            99.09,
+            85.23
+          ],
+          "opponentLegs": [
+            125.81,
+            112.93
+          ],
+          "ownTotal": 184.32,
+          "opponentTotal": 238.74,
+          "margin": -54.42,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "kaka-f-c": {
+    "m10": {
+      "groups": [
+        "C"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "mazanza-futebol-clube",
+          "opponent": "Mazanza Futebol Clube",
+          "ownLegs": [
+            89.09,
+            101.17
+          ],
+          "opponentLegs": [
+            74.9,
+            103.77
+          ],
+          "ownTotal": 190.26,
+          "opponentTotal": 178.67,
+          "margin": 11.59,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "everton-ultramaratonista-f-c",
+          "opponent": "Everton UltraMaratonista F.C",
+          "ownLegs": [
+            94.36,
+            97.33
+          ],
+          "opponentLegs": [
+            125.66,
+            113.23
+          ],
+          "ownTotal": 191.69,
+          "opponentTotal": 238.89,
+          "margin": -47.2,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 1,
+      "losses": 3
+    }
+  },
+  "lendinhaxx-fc": {
+    "m10": {
+      "groups": [
+        "K"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M51",
+          "opponent": "Dois Vizinhos SA",
+          "own": 64.99,
+          "opp": 120.24
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "real-barreiros-fc",
+          "opponent": "Real Barreiros FC",
+          "ownLegs": [
+            66.95,
+            94.27
+          ],
+          "opponentLegs": [
+            60,
+            61.27
+          ],
+          "ownTotal": 161.22,
+          "opponentTotal": 121.27,
+          "margin": 39.95,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "camisa-pesada-sa",
+          "opponent": "Camisa Pesada SA",
+          "ownLegs": [
+            95.56,
+            116.88
+          ],
+          "opponentLegs": [
+            132.96,
+            110.83
+          ],
+          "ownTotal": 212.44,
+          "opponentTotal": 243.79,
+          "margin": -31.35,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 3,
+      "losses": 1
+    }
+  },
+  "lenoch-n-roll": {
+    "m10": {
+      "groups": [
+        "J"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M55",
+          "opponent": "Casquinha EC",
+          "own": 103.55,
+          "opp": 93.69
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M87",
+          "opponent": "Chinchila cabeçuda",
+          "own": 78.2,
+          "opp": 82.31
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "delirio-futebol-e-festa",
+          "opponent": "Delirio Futebol e Festa",
+          "ownLegs": [
+            59.54,
+            94.27
+          ],
+          "opponentLegs": [
+            66.19,
+            96.47
+          ],
+          "ownTotal": 153.81,
+          "opponentTotal": 162.66,
+          "margin": -8.85,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "marixco-fc": {
+    "m10": {
+      "groups": [
+        "G"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M61",
+          "opponent": "NINJA DO OCIDENTE",
+          "own": 114.45,
+          "opp": 84.98
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M93",
+          "opponent": "capita Buske",
+          "own": 87.4,
+          "opp": 90
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "ninja-do-ocidente",
+          "opponent": "NINJA DO OCIDENTE",
+          "ownLegs": [
+            97.62,
+            111.23
+          ],
+          "opponentLegs": [
+            113.76,
+            122.33
+          ],
+          "ownTotal": 208.85,
+          "opponentTotal": 236.09,
+          "margin": -27.24,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "mazanza-futebol-clube": {
+    "m10": {
+      "groups": [
+        "E"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M62",
+          "opponent": "capita Buske",
+          "own": 76.3,
+          "opp": 77.49
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "kaka-f-c",
+          "opponent": "kaka F C",
+          "ownLegs": [
+            74.9,
+            103.77
+          ],
+          "opponentLegs": [
+            89.09,
+            101.17
+          ],
+          "ownTotal": 178.67,
+          "opponentTotal": 190.26,
+          "margin": -11.59,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "monges-tibetanos-fc": {
+    "m10": {
+      "groups": [
+        "J"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M58",
+          "opponent": "Ribeiro Copeiro 84 F.C",
+          "own": 104.53,
+          "opp": 100.2
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M89",
+          "opponent": "JBERETTA",
+          "own": 95.7,
+          "opp": 77.2
+        },
+        {
+          "phase": "Quartas",
+          "code": "M94",
+          "opponent": "Rivers of Babylon",
+          "own": 82.24,
+          "opp": 78.74
+        },
+        {
+          "phase": "Semifinal",
+          "code": "M100",
+          "opponent": "Tainha Ovada FC",
+          "own": 88.47,
+          "opp": 101.27
+        },
+        {
+          "phase": "Terceiro",
+          "code": "M102",
+          "opponent": "Camisa Pesada SA",
+          "own": 113.86,
+          "opp": 132.96
+        }
+      ],
+      "status": "4º homologado"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "dudumathias-fc",
+          "opponent": "DuduMathias FC",
+          "ownLegs": [
+            113.86,
+            87.9
+          ],
+          "opponentLegs": [
+            98.7,
+            116.53
+          ],
+          "ownTotal": 201.76,
+          "opponentTotal": 215.23,
+          "margin": -13.47,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "montinho-artilheiro-fc": {
+    "m10": {
+      "groups": [
+        "C"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "rivers-of-babylon",
+          "opponent": "Rivers of Babylon",
+          "ownLegs": [
+            101.04,
+            107.23
+          ],
+          "opponentLegs": [
+            108.76,
+            99.83
+          ],
+          "ownTotal": 208.27,
+          "opponentTotal": 208.59,
+          "margin": -0.32,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "ninja-do-ocidente": {
+    "m10": {
+      "groups": [
+        "F"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M61",
+          "opponent": "marixco fc",
+          "own": 84.98,
+          "opp": 114.45
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Quartas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "figueirense-fc-o-maior",
+          "opponent": "Figueirense FC o maior",
+          "ownLegs": [
+            88.49,
+            76.77
+          ],
+          "opponentLegs": [
+            60.29,
+            58.97
+          ],
+          "ownTotal": 165.26,
+          "opponentTotal": 119.26,
+          "margin": 46.0,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "marixco-fc",
+          "opponent": "marixco fc",
+          "ownLegs": [
+            113.76,
+            122.33
+          ],
+          "opponentLegs": [
+            97.62,
+            111.23
+          ],
+          "ownTotal": 236.09,
+          "opponentTotal": 208.85,
+          "margin": 27.24,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "fernandoguinho",
+          "opponent": "Fernandoguinho",
+          "ownLegs": [
+            105.65,
+            66.16
+          ],
+          "opponentLegs": [
+            65.09,
+            82.41
+          ],
+          "ownTotal": 171.81,
+          "opponentTotal": 147.5,
+          "margin": 24.31,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "camisa-pesada-sa",
+          "opponent": "Camisa Pesada SA",
+          "ownLegs": [
+            63.82,
+            97.2
+          ],
+          "opponentLegs": [
+            85.51,
+            99.45
+          ],
+          "ownTotal": 161.02,
+          "opponentTotal": 184.96,
+          "margin": -23.94,
+          "won": false
+        }
+      ],
+      "count": 8,
+      "wins": 5,
+      "losses": 3
+    }
+  },
+  "onodi-floripa": {
+    "m10": {
+      "groups": [],
+      "games": [],
+      "status": "Fora da fase de grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "gd-lomeusc",
+          "opponent": "GD LOMEUSC",
+          "ownLegs": [
+            75.19,
+            105.12
+          ],
+          "opponentLegs": [
+            55.2,
+            88.67
+          ],
+          "ownTotal": 180.31,
+          "opponentTotal": 143.87,
+          "margin": 36.44,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "dida82-fc",
+          "opponent": "Dida82 FC",
+          "ownLegs": [
+            110.15,
+            77.61
+          ],
+          "opponentLegs": [
+            110.46,
+            114.63
+          ],
+          "ownTotal": 187.76,
+          "opponentTotal": 225.09,
+          "margin": -37.33,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "pretinho99-f-c": {
+    "m10": {
+      "groups": [
+        "E"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M53",
+          "opponent": "C.R.Pirika",
+          "own": 117.53,
+          "opp": 110.35
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M85",
+          "opponent": "Camisa Pesada SA",
+          "own": 73.91,
+          "opp": 87.9
+        }
+      ],
+      "status": "Eliminado em Oitavas"
+    },
+    "b10": {
+      "status": "4º homologado",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "sovaco-da-pantera",
+          "opponent": "Sovaco da Pantera",
+          "ownLegs": [
+            116.96,
+            109.83
+          ],
+          "opponentLegs": [
+            133.56,
+            90.82
+          ],
+          "ownTotal": 226.79,
+          "opponentTotal": 224.38,
+          "margin": 2.41,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "rivers-of-babylon",
+          "opponent": "Rivers of Babylon",
+          "ownLegs": [
+            90.04,
+            107.21
+          ],
+          "opponentLegs": [
+            88.29,
+            83.01
+          ],
+          "ownTotal": 197.25,
+          "opponentTotal": 171.3,
+          "margin": 25.95,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "carlao07",
+          "opponent": "Carlao07",
+          "ownLegs": [
+            96.81,
+            113.5
+          ],
+          "opponentLegs": [
+            56.21,
+            96.8
+          ],
+          "ownTotal": 210.31,
+          "opponentTotal": 153.01,
+          "margin": 57.3,
+          "won": true
+        },
+        {
+          "phase": "Semifinal",
+          "rounds": [
+            35,
+            36
+          ],
+          "opponentId": "everton-ultramaratonista-f-c",
+          "opponent": "Everton UltraMaratonista F.C",
+          "ownLegs": [
+            57.99,
+            85.09
+          ],
+          "opponentLegs": [
+            66.59,
+            89.81
+          ],
+          "ownTotal": 143.08,
+          "opponentTotal": 156.4,
+          "margin": -13.32,
+          "won": false
+        },
+        {
+          "phase": "Terceiro",
+          "rounds": [
+            37
+          ],
+          "opponentId": "camisa-pesada-sa",
+          "opponent": "Camisa Pesada SA",
+          "ownLegs": [
+            83.66
+          ],
+          "opponentLegs": [
+            99.46
+          ],
+          "ownTotal": 83.66,
+          "opponentTotal": 99.46,
+          "margin": -15.8,
+          "won": false
+        }
+      ],
+      "count": 9,
+      "wins": 5,
+      "losses": 4
+    }
+  },
+  "real-barreiros-fc": {
+    "m10": {
+      "groups": [
+        "B"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M57",
+          "opponent": "JBERETTA",
+          "own": 102.09,
+          "opp": 110.58
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "lendinhaxx-fc",
+          "opponent": "lendinhaxx fc",
+          "ownLegs": [
+            60,
+            61.27
+          ],
+          "opponentLegs": [
+            66.95,
+            94.27
+          ],
+          "ownTotal": 121.27,
+          "opponentTotal": 161.22,
+          "margin": -39.95,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "ribeiro-copeiro-84-f-c": {
+    "m10": {
+      "groups": [
+        "A"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M58",
+          "opponent": "Monges tibetanos FC",
+          "own": 100.2,
+          "opp": 104.53
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "abedaozinho",
+          "opponent": "Abedaozinho",
+          "ownLegs": [
+            46.6,
+            62.62
+          ],
+          "opponentLegs": [
+            101.45,
+            91.67
+          ],
+          "ownTotal": 109.22,
+          "opponentTotal": 193.12,
+          "margin": -83.9,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  },
+  "rivers-of-babylon": {
+    "m10": {
+      "groups": [
+        "L"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M60",
+          "opponent": "Fortaleza da ilha",
+          "own": 96.88,
+          "opp": 81.7
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M91",
+          "opponent": "Carlao07",
+          "own": 78.31,
+          "opp": 72.4
+        },
+        {
+          "phase": "Quartas",
+          "code": "M94",
+          "opponent": "Monges tibetanos FC",
+          "own": 78.74,
+          "opp": 82.24
+        }
+      ],
+      "status": "Eliminado em Quartas"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "fortaleza-da-ilha",
+          "opponent": "Fortaleza da ilha",
+          "ownLegs": [
+            78.74,
+            90.87
+          ],
+          "opponentLegs": [
+            58.89,
+            82.65
+          ],
+          "ownTotal": 169.61,
+          "opponentTotal": 141.54,
+          "margin": 28.07,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "montinho-artilheiro-fc",
+          "opponent": "Montinho Artilheiro FC",
+          "ownLegs": [
+            108.76,
+            99.83
+          ],
+          "opponentLegs": [
+            101.04,
+            107.23
+          ],
+          "ownTotal": 208.59,
+          "opponentTotal": 208.27,
+          "margin": 0.32,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "pretinho99-f-c",
+          "opponent": "Pretinho99 F.C",
+          "ownLegs": [
+            88.29,
+            83.01
+          ],
+          "opponentLegs": [
+            90.04,
+            107.21
+          ],
+          "ownTotal": 171.3,
+          "opponentTotal": 197.25,
+          "margin": -25.95,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 3,
+      "losses": 3
+    }
+  },
+  "rolo-compressor-4lib": {
+    "m10": {
+      "groups": [
+        "F"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M54",
+          "opponent": "Camisa Pesada SA",
+          "own": 119.93,
+          "opp": 120.03
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Oitavas",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "abedaozinho",
+          "opponent": "Abedaozinho",
+          "ownLegs": [
+            106.16,
+            115.23
+          ],
+          "opponentLegs": [
+            104.26,
+            110.93
+          ],
+          "ownTotal": 221.39,
+          "opponentTotal": 215.19,
+          "margin": 6.2,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "everton-ultramaratonista-f-c",
+          "opponent": "Everton UltraMaratonista F.C",
+          "ownLegs": [
+            85.46,
+            88.63
+          ],
+          "opponentLegs": [
+            90.79,
+            103.16
+          ],
+          "ownTotal": 174.09,
+          "opponentTotal": 193.95,
+          "margin": -19.86,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "sovaco-da-pantera": {
+    "m10": {
+      "groups": [
+        "D"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M52",
+          "opponent": "DIFERENCIAL F.C.",
+          "own": 84.84,
+          "opp": 118.8
+        }
+      ],
+      "status": "Eliminado em Elite 32"
+    },
+    "b10": {
+      "status": "Eliminado em Elite 32",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "gui-fifla",
+          "opponent": "Gui FiFla",
+          "ownLegs": [
+            53.99,
+            95.47
+          ],
+          "opponentLegs": [
+            78.84,
+            70.57
+          ],
+          "ownTotal": 149.46,
+          "opponentTotal": 149.41,
+          "margin": 0.05,
+          "won": true
+        },
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "pretinho99-f-c",
+          "opponent": "Pretinho99 F.C",
+          "ownLegs": [
+            133.56,
+            90.82
+          ],
+          "opponentLegs": [
+            116.96,
+            109.83
+          ],
+          "ownTotal": 224.38,
+          "opponentTotal": 226.79,
+          "margin": -2.41,
+          "won": false
+        }
+      ],
+      "count": 4,
+      "wins": 2,
+      "losses": 2
+    }
+  },
+  "tainha-ovada-fc": {
+    "m10": {
+      "groups": [
+        "A"
+      ],
+      "games": [
+        {
+          "phase": "Elite 32",
+          "code": "M63",
+          "opponent": "Abedao",
+          "own": 117.73,
+          "opp": 69.29
+        },
+        {
+          "phase": "Oitavas",
+          "code": "M95",
+          "opponent": "CRF GALO",
+          "own": 100,
+          "opp": 81.31
+        },
+        {
+          "phase": "Quartas",
+          "code": "M96",
+          "opponent": "capita Buske",
+          "own": 71.94,
+          "opp": 71.25
+        },
+        {
+          "phase": "Semifinal",
+          "code": "M100",
+          "opponent": "Monges tibetanos FC",
+          "own": 101.27,
+          "opp": 88.47
+        },
+        {
+          "phase": "Final",
+          "code": "M101",
+          "opponent": "Dois Vizinhos SA",
+          "own": 119.86,
+          "opp": 117.68
+        }
+      ],
+      "status": "Campeão homologado"
+    },
+    "b10": {
+      "status": "Eliminado em Quartas",
+      "games": [
+        {
+          "phase": "Elite 32",
+          "rounds": [
+            29,
+            30
+          ],
+          "opponentId": "dique-sc",
+          "opponent": "dique-sc",
+          "ownLegs": [
+            119.86,
+            115.23
+          ],
+          "opponentLegs": [
+            55.61,
+            64.98
+          ],
+          "ownTotal": 235.09,
+          "opponentTotal": 120.59,
+          "margin": 114.5,
+          "won": true
+        },
+        {
+          "phase": "Oitavas",
+          "rounds": [
+            31,
+            32
+          ],
+          "opponentId": "c-r-pirika",
+          "opponent": "C.R.Pirika",
+          "ownLegs": [
+            102.29,
+            93.56
+          ],
+          "opponentLegs": [
+            92.49,
+            88.45
+          ],
+          "ownTotal": 195.85,
+          "opponentTotal": 180.94,
+          "margin": 14.91,
+          "won": true
+        },
+        {
+          "phase": "Quartas",
+          "rounds": [
+            33,
+            34
+          ],
+          "opponentId": "furacao-k7-fc",
+          "opponent": "FURACÃO K7 FC",
+          "ownLegs": [
+            86.81,
+            93.7
+          ],
+          "opponentLegs": [
+            85.51,
+            103.4
+          ],
+          "ownTotal": 180.51,
+          "opponentTotal": 188.91,
+          "margin": -8.4,
+          "won": false
+        }
+      ],
+      "count": 6,
+      "wins": 5,
+      "losses": 1
+    }
+  },
+  "teampimenta": {
+    "m10": {
+      "groups": [
+        "D"
+      ],
+      "games": [],
+      "status": "Eliminado nos grupos"
+    },
+    "b10": {
+      "status": "Eliminado em Playoffs",
+      "games": [
+        {
+          "phase": "Playoffs",
+          "rounds": [
+            27,
+            28
+          ],
+          "opponentId": "carlao07",
+          "opponent": "Carlao07",
+          "ownLegs": [
+            62.89,
+            93.1
+          ],
+          "opponentLegs": [
+            85.76,
+            95.77
+          ],
+          "ownTotal": 155.99,
+          "opponentTotal": 181.53,
+          "margin": -25.54,
+          "won": false
+        }
+      ],
+      "count": 2,
+      "wins": 0,
+      "losses": 2
+    }
+  }
+}

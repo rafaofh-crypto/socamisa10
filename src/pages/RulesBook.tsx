@@ -1,3 +1,4 @@
+import {FINANCE_2026,money2026} from '../services/finance2026';
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -21,6 +22,15 @@ export default function RulesBook() {
   };
 
   const sections: RuleItem[] = [
+    {id:'financeiro-2026',title:'Premiações oficiais · Temporada 2026',subtitle:'Valores conquistados, não comprovantes de pagamento',badge:'Direção',content:<div className="text-xs text-slate-300 space-y-4">
+      <div className="overflow-x-auto"><table className="w-full text-left"><thead><tr>{['Posição','Mensais','M10','Turno/Returno','R1/R38','Geral'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead><tbody>{FINANCE_2026.geral.map((_,i)=><tr key={i} className="border-t border-white/10"><td className="p-2">{i+1}º</td>{[FINANCE_2026.mensal,FINANCE_2026.m10,FINANCE_2026.turno,FINANCE_2026.especial,FINANCE_2026.geral].map((rates,j)=><td className="p-2 whitespace-nowrap" key={j}>{rates[i]?money2026(rates[i]):'—'}</td>)}</tr>)}</tbody></table></div>
+      <p>36 rodadas regulares, R2–R37: somente o maior pontuador recebe {money2026(FINANCE_2026.mito)}. R1 e R38 premiam dez clubes cada, sem Mito regular nem mensal adicional.</p>
+      <p>Nove campeonatos mensais premiados, de março a novembro. Fevereiro e dezembro não possuem prêmio mensal adicional. Os quadros esportivos históricos são preservados.</p>
+      <p>M10: somente quatro premiados. Excluídos definitivamente os R$ 15 do quinto lugar, sem redistribuição.</p>
+      <p>B10: sem premiação em dinheiro. Everton UltraMaratonista F.C. conquistou isenção do ticket de inscrição na próxima edição. Benefício fora do orçamento em reais.</p>
+      <p>Os totais são calculados a partir dos vencedores homologados e dos valores unitários, sem meta de orçamento ou redistribuição. Valores conquistados não comprovam pagamentos efetuados. Cartoletas não são reais.</p>
+    </div>},
+
     {
       id: "lei-soberana",
       title: "1. A Lei Soberana: Cartola FC ACIMA DE TUDO",
@@ -29,19 +39,19 @@ export default function RulesBook() {
       content: (
         <div className="space-y-3 font-sans text-sm text-slate-300 leading-relaxed">
           <p>
-            No ecossistema **Só Camisa 10**, não há espaço para chororô ou palpites subjetivos. A pontuação computada e oficializada pela API de Alta Fidelidade do **Cartola FC** é a nossa constituição dogmática. Se o Cartola deu assistência ao lateral que tocou de ombro sem querer, está decretado: é assistência e ponto final!
+            No ecossistema **Só Camisa 10**, não há espaço para chororô ou palpites subjetivos. As pontuações oficiais do Cartola FC, a planilha da liga e as decisões homologadas da Direção orientam nossos registros. Se o Cartola deu assistência ao lateral que tocou de ombro sem querer, está decretado: é assistência e ponto final!
           </p>
           <div className="p-3.5 bg-gold/10 border border-gold/20 rounded-xl flex gap-3 items-start my-2">
             <ShieldCheck className="w-5 h-5 text-gold shrink-0 mt-0.5" />
             <div>
               <p className="font-semibold text-xs text-white uppercase tracking-wider">Regra de Ouro do Cartoleiro:</p>
               <p className="text-xs text-slate-400 mt-1">
-                Todas as parciais e scouts são importados via processo ETL (Extract, Transform, Load) programático. Em caso de reprocessamento por parte da Globo, o sistema refaz os rankings de forma retroativa até a consagração da rodada.
+                A plataforma acompanha os dados consolidados da planilha oficial. Divergências são relatadas à Direção; resultados homologados não são reabertos automaticamente. Estatísticas individuais de scouts não estão disponíveis nesta base.
               </p>
             </div>
           </div>
           <p>
-            Sua escalação deve estar devidamente publicada e validada antes do fechamento do mercado oficial. Nossos servidores proxy operam no fuso UTC e sincronizam milisegundos após os dados serem consolidados.
+            Sua escalação deve estar devidamente publicada e validada antes do fechamento do mercado oficial. Os resultados publicados devem ser conferidos com as fontes oficiais e com a homologação da Direção.
           </p>
         </div>
       )
@@ -181,14 +191,14 @@ export default function RulesBook() {
             <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
               <span className="text-[10px] font-mono font-bold text-red-400 bg-red-500/10 px-2 py-0.5 rounded uppercase">Blindagem de Banco de Dados</span>
               <p className="text-xs text-slate-400 mt-2">
-                Nenhum administrador ou usuário pode mais restaurar rodadas, rodar sincronizações adicionais ou recalibrar os parâmetros de copas passadas. Os dados são totalmente blindados e congelados na história!
+                Resultados homologados devem ser preservados. Qualquer retificação depende de validação expressa da Direção; o encerramento não autoriza alterações retroativas nem garante bloqueio técnico de sincronizações.
               </p>
             </div>
           </div>
 
           <div className="p-3 bg-amber-600/10 border border-[#D4AF37]/30 rounded-xl text-xs flex gap-2.5 items-center my-1 text-slate-200">
             <Trophy className="w-5 h-5 text-gold shrink-0 animate-pulse" />
-            <span>Os prêmios monetários consolidados (R$ 500, R$ 300 e R$ 300) ganham o layout de certificado oficial com exportador pronto para redes sociais!</span>
+            <span>Premiação conforme tabela financeira da Direção: Geral {money2026(FINANCE_2026.geral[0])} ao campeão; M10 {money2026(FINANCE_2026.m10[0])} ao campeão; B10 sem dinheiro, com isenção de inscrição para o campeão.</span>
           </div>
         </div>
       )
@@ -235,8 +245,8 @@ export default function RulesBook() {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="font-display font-bold text-xs text-white uppercase tracking-wide">API Imparcial</h4>
-            <p className="text-[10px] text-slate-400 mt-0.5">Sincronização pura do Cartola FC.</p>
+            <h4 className="font-display font-bold text-xs text-white uppercase tracking-wide">Fontes oficiais</h4>
+            <p className="text-[10px] text-slate-400 mt-0.5">Planilha e decisões da Direção.</p>
           </div>
         </div>
 

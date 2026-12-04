@@ -21,7 +21,7 @@ export const B10FinalBracket = ({
   currentRound,
   isSimulatorsEnabled = false
 }: B10FinalBracketProps) => {
-  const [activeStage, setActiveStage] = useState<'oitavas' | 'quartas' | 'semis' | 'final'>('oitavas');
+  const [activeStage, setActiveStage] = useState<'oitavas' | 'quartas' | 'semis' | 'final'>(()=>currentRound>=37?'final':currentRound>=35?'semis':currentRound>=33?'quartas':'oitavas');
   const [sideFilter, setSideFilter] = useState<'all' | 'sideA' | 'sideB'>('all');
   const isAwaitingRound25 = !isSimulatorsEnabled && currentRound < 25;
 
