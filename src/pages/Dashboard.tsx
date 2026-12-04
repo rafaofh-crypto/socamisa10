@@ -13,22 +13,19 @@ interface DashboardProps {
   teams: CartolaTeam[];
   currentRound: number;
   syncTimestamp: string;
+  dataSource?: "API" | "FALLBACK" | "PLANILHA_OFICIAL";
 }
 
 export default function Dashboard({
   teams,
   currentRound,
-  syncTimestamp
+  syncTimestamp,
+  dataSource="PLANILHA_OFICIAL"
 }: DashboardProps) {
   const [selectedTurno, setSelectedTurno] = useState<"acumulado" | "turno1" | "turno2">("acumulado");
 
-  // Show Hall-of-Fame component as default view if current analyzed round is R38 (Modo Gala)
-  const [dashboardView, setDashboardView] = useState<"hall_of_fame" | "traditional text-slate-100" | "patrimonio">(() => {
-    return currentRound === 38 ? "hall_of_fame" : "traditional text-slate-100";
-  });
-
+  const [dashboardView, setDashboardView] = useState<"hall_of_fame" | "traditional text-slate-100" | "patrimonio">("traditional text-slate-100");
   const season=useMemo(()=>buildSeason2026(teams,currentRound),[teams,currentRound]);
-  useEffect(()=>{if(season.completed)setDashboardView('hall_of_fame');},[season.completed]);
 
   // Calculate rounds based on selected filter
   const activeRounds = useMemo(() => {
@@ -99,7 +96,7 @@ export default function Dashboard({
           currentRound={currentRound} 
           syncTimestamp={syncTimestamp} 
           seasonComplete={season.completed}
-          source={teams.length > 0 && teams[0].id === "team_1" ? "FALLBACK" : "API" /* robust detection */} 
+          source={dataSource}
           isSyncing={false} 
         />
         
@@ -111,11 +108,11 @@ export default function Dashboard({
             </h4>
             <p className="text-[10px] text-slate-400">
               {currentRound === 38 
-                ? "38 rodadas · confira o encerramento e os resultados disponíveis."
+                ? "Classificação final, patrimônio e conquistas dos 50 clubes."
                 : "Consulte as posições gerais, o ranking de cartoletas ou ative o Hall da Fama."}
             </p>
           </div>
-          <div className="inline-flex bg-charcoal-dark border border-gold/10 p-1 rounded-xl shrink-0 gap-1">
+          <div className="inline-flex bg-charcoal-dark border border-gold/10 p-1 rounded-xl shrink-0 gap-1 max-w-full">
             <button
               onClick={() => setDashboardView("traditional text-slate-100")}
               className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider transition cursor-pointer ${dashboardView === "traditional text-slate-100" ? "bg-white/10 text-white font-display" : "text-slate-400 hover:text-white"}`}
@@ -132,7 +129,7 @@ export default function Dashboard({
               onClick={() => setDashboardView("hall_of_fame")}
               className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5 ${dashboardView === "hall_of_fame" ? "bg-gradient-to-r from-amber-500 to-[#D4AF37] text-charcoal-dark font-black" : "text-slate-400 hover:text-white"}`}
             >
-              🌟 Hall da Fama {currentRound === 38 ? "(Recomendado)" : ""}
+              🏆 Hall da Fama
             </button>
           </div>
         </div>
@@ -177,7 +174,7 @@ export default function Dashboard({
                 Magnatas da Liga - Top 5 Patrimônio (R{maxActiveRound})
               </h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-flow-col auto-cols-[145px] sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 md:grid-cols-5 gap-3 overflow-x-auto pb-2">
               {patrimonioStandings.slice(0, 5).map((t, idx) => (
                 <div
                   key={t.id}
@@ -372,7 +369,7 @@ export default function Dashboard({
               <Trophy className="w-5 h-5 text-gold" />
               <h3 className="font-display font-bold text-sm tracking-wider uppercase">Elite Só Camisa 10 - Top 5 Liderança</h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-flow-col auto-cols-[145px] sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 md:grid-cols-5 gap-3 overflow-x-auto pb-2">
               {top5.map((t, idx) => (
                 <div
                   key={t.id}
@@ -401,6 +398,8 @@ export default function Dashboard({
               ))}
             </div>
           </section>
+
+          <RankingTable standings={standings} activeRounds={activeRounds} selectedTurno={selectedTurno} />
 
           {/* Statistics Cards */}
           <section className="grid grid-cols-1 md:grid-cols-3 gap-5 animate-fadeIn">
@@ -468,9 +467,7 @@ export default function Dashboard({
                 }))} 
               />
             </div>
-            <div className="w-full">
-              <RankingTable standings={standings} activeRounds={activeRounds} selectedTurno={selectedTurno} />
-            </div>
+
           </div>
         </>
       )}

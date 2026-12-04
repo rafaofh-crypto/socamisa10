@@ -17,7 +17,7 @@ export default function Header({
   isB10Enabled = true
 }: HeaderProps) {
   const navItems = [
-    { id: "dashboard", label: "Dashboard", icon: Trophy },
+    { id: "dashboard", label: "Geral", icon: Trophy },
     { id: "gazeta", label: "Gazeta C10", icon: Newspaper },
     { id: "rodada", label: "Destaques", icon: Star },
     { id: "mensal", label: "Mensal", icon: Calendar },

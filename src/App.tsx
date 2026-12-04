@@ -2,7 +2,7 @@ import correctedR30 from '../round30_scores_db.json';
 import { repairKnownR30Snapshot } from './services/r30Retification';
 import React, { useState, useEffect, useMemo } from "react";
 import { RefreshCw } from "lucide-react";
-import { useCartolaData } from "./hooks/useCartolaData";
+import { usePublishedSeason2026 } from "./hooks/usePublishedSeason2026";
 import { CartolaTeam } from "./services/cartolaService";
 
 // Import modular layouts and pages
@@ -21,7 +21,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 
 
 export default function App() {
-  const { data, loading, error, sync, lastSync, progressLog, source } = useCartolaData();
+  const { data, loading, error, sync, lastSync, progressLog, source } = usePublishedSeason2026();
 
   // Application active tab navigation state
   const [activeTab, setActiveTab ] = useState<"dashboard" | "gazeta" | "rodada" | "mensal" | "copa" | "copa_b10" | "calendario" | "regras" | "admin" >("dashboard");
@@ -59,7 +59,7 @@ export default function App() {
     localStorage.removeItem("isSimulatorsEnabled");
   };
 
-  // Derived states from the useCartolaData hook
+  // Derived states from the official, homologated 2026 archive
   const r30Repair = useMemo(() => repairKnownR30Snapshot(data?.times || []), [data?.times]);
   const teams = r30Repair.teams;
   const currentRound = data?.rodadaAtual || 17;
@@ -155,7 +155,8 @@ export default function App() {
               <Dashboard 
                 teams={teams} 
                 currentRound={currentRound} 
-                syncTimestamp={syncTimestamp} 
+                syncTimestamp={syncTimestamp}
+                dataSource={source}
               />
             )}
 

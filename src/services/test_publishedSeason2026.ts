@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {loadPublishedSeason2026,PUBLISHED_2026_SOURCE} from './publishedSeason2026';
+import snapshot from '../data/season2026Snapshot.json';
+import {buildSeason2026} from './season2026';
+import {buildFinance2026} from './finance2026';
+const first=loadPublishedSeason2026(),second=loadPublishedSeason2026();
+assert.equal(first.rodadaAtual,38);assert.equal(first.liga.temporada,2026);assert.equal(first.times.length,50);assert.deepEqual(first.times,snapshot.participants);
+assert.equal(first.times.find(t=>t.id==='avahy-costa-da-lagoa')!.scores[1],0);assert.equal(first.times.find(t=>t.id==='capita-buske')!.scores[30],80.58);
+assert.equal(first.times.find(t=>t.id==='ribeiro-copeiro-84-f-c')!.scores[37],67.96);assert.equal(first.times.find(t=>t.id==='dida82-fc')!.patrimonios![38],146.58);
+assert.equal(PUBLISHED_2026_SOURCE.label,'Planilha oficial');assert.ok(PUBLISHED_2026_SOURCE.url.includes('1wGw0eOvoqS-'));
+const season=buildSeason2026(first.times,38);assert.equal(season.completed,true);assert.deepEqual(season.issues,[]);assert.equal(season.competitions.find(c=>c.id==='geral')!.standings[0].points,3384.27);assert.equal(buildFinance2026(season).records.length,103);
+first.times[0].scores[1]=-999;first.times[0].patrimonios![1]=-999;first.times.reverse();assert.deepEqual(second.times,snapshot.participants);assert.deepEqual(loadPublishedSeason2026().times,snapshot.participants);
+console.log('✓ Base publicada 2026: 50 clubes/38 rodadas oficiais, Avahy zero legítimo, retificações preservadas, dados completos, clones independentes, 103 premiações e nenhuma fonte externa/cache necessário.');
