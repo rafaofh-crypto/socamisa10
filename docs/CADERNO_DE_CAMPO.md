@@ -702,3 +702,23 @@ Hall dividido em Campeões, Mensais, Rodadas, Meu clube e Premiações; categori
 14 testes de serviço/histórico e TypeScript; build; navegação em 390/1280 px com 50 fichas em cada largura; seis cenários sem cache, cache R37 e cache inválido, com serviço externo indisponível. Confirmados 110 registros esportivos, 103 financeiros/R$8.615 e zero chamadas de dados externos/leitura de token no carregamento. A busca preserva posições; zero do Avahy é dado legítimo, não pendência.
 
 A configuração Cloud continua bloqueando o domínio de produção, conforme limitação previamente documentada; capturas desta revisão são locais, com a mesma versão de código e a fonte homologada. Status de publicação deve ser reportado a partir dos checks efetivos do provedor, sem afirmar inspeção visual de produção não executada. Registros anteriores preservados integralmente.
+
+
+## 04/12/2026 — Gazeta R38: prévia editorial para revisão
+
+Recebida a edição 38 em DOCX do Gepeto. Preparação isolada na branch local `codex/gazeta-r38-previa`, baseada na main aaabc1aac31669f20a30bca4fd90991f4d1c07bc. Sem commit, merge ou publicação. Preservados os 11 capítulos, 11 tabelas, 50 perfis e as 678 unidades editoriais extraídas; instruções internas do documento não aparecem na edição.
+
+348 verificações factuais executadas sem divergência detectada. Mantidos o zero legítimo do Avahy na R1 e os resultados homologados. Alterações restritas à apresentação editorial, dados da edição, teste e este registro; nenhum motor esportivo ou fonte oficial foi alterado.
+
+Validação: 15 scripts de teste, TypeScript e build aprovados; navegador em 360, 390 e 1280 px, conteúdo integral, busca, navegação e histórico R30/R37. HTML independente com escudos incorporados validado sem chamadas externas, com busca e sem transbordamento em 390 px. Acesso file:// bloqueado pela política do navegador de testes; HTML validado por carregamento direto do conteúdo no navegador.
+
+À IA amiga: preservar integralmente esta edição do Gepeto, sem substituir reportagens por textos genéricos, reintroduzir dados contestados ou alterar o acervo. Edição 38 continua fora do arquivo de publicações oficiais. Publicação depende da revisão visual e autorização final expressa da Direção.
+
+
+## 04/12/2026 — Autorização de publicação da Gazeta 38
+
+Após receber a prévia, a Direção autorizou expressamente: “pode publicar amigo”. Autorizados commit, integração e publicação desta edição. A R38 passa a ser a leitura principal da Gazeta, com acesso às edições anteriores preservado. Removidos exclusivamente os avisos de prévia; texto editorial, tabelas e perfis permanecem com o mesmo hash conferido na revisão.
+
+O catálogo histórico R28–R37 mantém os objetos e cálculos de verificação existentes; a edição especial R38 possui componente e documento editorial próprios, com 11 capítulos e busca dos 50 perfis. Nenhum cálculo esportivo, dado oficial, resultado, regulamento ou premiação foi alterado. Testes, build e navegação local são reconferidos para o código de publicação. Confirmar o deploy pelo status oficial do provedor; a limitação de acesso visual direto à produção permanece documentada, não declarar inspeção inexistente.
+
+IA amiga: preservar a íntegra da edição aprovada do Gepeto e os resultados homologados. Não substituir por textos genéricos nem restaurar dados contestados.
