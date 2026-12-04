@@ -680,3 +680,25 @@ Revisão em branch própria baseada na main e2aaf1c1486fabe89a893bde323b05263fd4
 A rede Cloud retornou 403 para o domínio oficial; a solicitação de liberação foi rejeitada pela configuração publicada. Isso limita a validação direta em produção por este ambiente; não é evidência de falha no aplicativo. O resultado de deploy será conferido pelos checks do provedor, distinguindo-o de validação visual em produção.
 
 Credenciais preexistentes no cliente, já relatadas, não foram usadas, divulgadas ou alteradas. Recomendações de autorização no servidor/remoção e rotação seguem para etapa específica aprovada.
+
+## 04/12/2026 — Organização visual e carregamento da planilha homologada
+
+Após visitar o aplicativo, o diretor pediu reorganização e reiterou que a nossa planilha é a fonte oficial validada e que Avahy R1=0,00 está correto. Intervenção em branch própria a partir da main publicada e217c867, sem alteração dos motores, resultados ou da planilha.
+
+### Dados oficiais no carregamento
+
+O app da temporada encerrada passou a usar diretamente a captura integral e homologada da planilha 2026 já auditada: 50 clubes, 38 rodadas, pontuações e patrimônios. O carregamento do visitante não depende mais de API, reconstrução de histórico ou cache legado. `publishedSeason2026.ts` valida a integridade e fornece cópias independentes; `usePublishedSeason2026` identifica a fonte e sua data real, sem anunciar sincronização nova fictícia. A sequência operacional e a base de dados permanecem intactas. Correções futuras da captura dependem de nova conferência e aprovação; não há importação automática de uma temporada 2027.
+
+O caminho legado de sincronização não foi removido ou teve suas credenciais alteradas; deixou de ser usado automaticamente na leitura do acervo homologado. Nenhum token foi usado nos testes. Valores da planilha foram preservados, incluindo Avahy R1=0,00, Buske R30=80,58, Ribeiro R37=67,96 e patrimônio Dida C$146,58.
+
+### Organização para o participante
+
+Entrada pela Geral, em vez da longa listagem do Hall. Top5 compacto com rolagem própria no celular; classificação aparece antes das estatísticas e do card de premiação. Busca por clube/participante na tabela preserva sua posição real. Menu principal usa “Geral” em vez de “Dashboard”. Fonte exibida corretamente como “Planilha oficial”.
+
+Hall dividido em Campeões, Mensais, Rodadas, Meu clube e Premiações; categorias possuem navegação por teclado e não apagam registros. Busca de clubes na ficha; competições com identificação compacta das rodadas. Financeiro continua completo, separado dos destaques esportivos. Nenhuma alteração da identidade visual, dos critérios de reconhecimento ou das edições da Gazeta.
+
+### Validação e limites
+
+14 testes de serviço/histórico e TypeScript; build; navegação em 390/1280 px com 50 fichas em cada largura; seis cenários sem cache, cache R37 e cache inválido, com serviço externo indisponível. Confirmados 110 registros esportivos, 103 financeiros/R$8.615 e zero chamadas de dados externos/leitura de token no carregamento. A busca preserva posições; zero do Avahy é dado legítimo, não pendência.
+
+A configuração Cloud continua bloqueando o domínio de produção, conforme limitação previamente documentada; capturas desta revisão são locais, com a mesma versão de código e a fonte homologada. Status de publicação deve ser reportado a partir dos checks efetivos do provedor, sem afirmar inspeção visual de produção não executada. Registros anteriores preservados integralmente.
