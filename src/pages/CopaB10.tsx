@@ -1,3 +1,4 @@
+import {buildSeason2026} from '../services/season2026';
 import React, { useState, useMemo, useEffect } from 'react';
 import { CartolaTeam } from '../services/cartolaService';
 import TeamShield from '../components/TeamShield';
@@ -36,7 +37,7 @@ const CopaB10 = ({ teams = [], currentRound = 17, isSimulatorsEnabled = false }:
   // Ela determina em definitivo os 16 times de Elite, os 30 de Play-offs e os 4 da Repescagem.
   const b10Round = 25;
 
-  const [activeSubTab, setActiveSubTab] = useState<'funil' | 'playoffs' | 'fase4' | 'fasefinal' | 'tabela' | 'cronograma' | 'regulamento'>('tabela');
+  const [activeSubTab, setActiveSubTab] = useState<'funil' | 'playoffs' | 'fase4' | 'fasefinal' | 'tabela' | 'cronograma' | 'regulamento'>(()=>currentRound>=37?'fasefinal':'tabela');
   const [searchTerm, setSearchTerm] = useState('');
 
   // 1. Calculate the General Cartola League Ranking for all teams at the time of the Round 25 cut
@@ -442,6 +443,11 @@ const CopaB10 = ({ teams = [], currentRound = 17, isSimulatorsEnabled = false }:
     });
   }, [acessoGroup, repescagemData, b10Round, currentRound, isSimulatorsEnabled, isAwaitingRound25]);
 
+  const officialB10 = buildSeason2026(teams,currentRound).competitions.find(c=>c.id==='b10');
+  const b10Closed = !isSimulatorsEnabled && officialB10?.status==='homologada';
+
+  if(!isSimulatorsEnabled && currentRound>=37 && buildSeason2026(teams,37).verifiedRounds<37)return <div role="status" className="rounded-2xl border border-amber-500/30 p-6 text-amber-300">Aguardando pontuações completas e verificadas para exibir os resultados oficiais da copa. Nenhum resultado histórico foi alterado.</div>;
+
   return (
     <div className="space-y-8 animate-fadeIn text-slate-200">
       
@@ -503,10 +509,10 @@ const CopaB10 = ({ teams = [], currentRound = 17, isSimulatorsEnabled = false }:
           <div className="flex items-center gap-3">
             <span className="text-[11px] font-mono font-black text-amber-400 bg-amber-500/10 px-4 py-2 rounded-lg border border-amber-500/20 tracking-widest uppercase shadow-md flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-              COMPETIÇÃO EM ANDAMENTO
+              {b10Closed?'ENCERRADA · HOMOLOGADA R37':'COMPETIÇÃO EM ANDAMENTO'}
             </span>
             <p className="hidden sm:block text-[10px] font-mono bg-white/5 px-3 py-1 rounded-full text-slate-400 border border-white/5">
-              Mapeamento: 1º ao 16º Avançam Direto
+              {b10Closed?'Histórico e conquistas preservados':'Mapeamento: 1º ao 16º Avançam Direto'}
             </p>
           </div>
         </div>
@@ -520,19 +526,17 @@ const CopaB10 = ({ teams = [], currentRound = 17, isSimulatorsEnabled = false }:
               <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37] mb-1 shadow-[0_0_20px_rgba(212,175,55,0.15)]">
                 <Trophy className="w-7 h-7 text-[#D4AF37]" />
               </div>
-              <h4 className="font-display font-black text-base sm:text-lg text-white uppercase tracking-tight">
-                Aguardando Definição dos Campeões
-              </h4>
-              <p className="text-xs text-slate-400 max-w-lg leading-relaxed">
-                A Copa B10 está em andamento. A Vitrine Premiada de Elite será preenchida oficialmente com o Campeão, Vice e Pódio conforme os confrontos e fases finais forem concluídos na Rodada 38.
-              </p>
-              <div className="pt-2 text-[10px] font-mono text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/20 px-3.5 py-1.5 rounded-full uppercase font-bold">
-                💡 Fase 1 (Corte na R25): 1º ao 16º avançam direto à Fase 4 &bull; 47º ao 50º disputam o Esperneio
-              </div>
-              <div className="mt-4 pt-4 border-t border-white/5 flex items-center gap-2 text-slate-500 font-mono text-[9px] relative z-10">
-                <Award className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>PAINEL DOS CAMPEÕES COPA B10 &bull; AGUARDANDO RESULTADOS FINAIS DO MATA-MATA</span>
-              </div>
+              {b10Closed ? <div className="w-full space-y-4" aria-label="Pódio homologado Copa B10">
+                <h4 className="font-display font-black text-lg text-white uppercase">Campeões da Copa B10 · 2026</h4>
+                <p className="text-xs text-emerald-400">Encerrada e homologada na R37 · Jogo único</p>
+                <ol className="grid sm:grid-cols-2 gap-3 text-left">{officialB10!.standings.map(row=><li key={row.club.id} className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-[#D4AF37]/20"><TeamShield shieldUrl={row.club.shieldUrl} fallbackText={row.club.name} className="w-10 h-10 shrink-0"/><div><p className="text-xs text-[#D4AF37] font-bold">{row.rank}º · {row.rank===1?'Campeão':row.rank===2?'Vice-campeão':row.rank===3?'Terceiro lugar':'Quarto lugar'}</p><strong className="text-sm text-white">{row.club.name}</strong><p className="font-mono text-xs text-slate-400">{row.points.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} pontos · R37</p></div></li>)}</ol>
+                <p className="text-xs text-slate-400">Everton: nove vitórias em nove jogos no mata-mata. Campeão com isenção do ticket na próxima edição; B10 sem premiação em dinheiro. Consulte abaixo as fases e os confrontos históricos.</p>
+              </div> : <>
+                <h4 className="font-display font-black text-base sm:text-lg text-white uppercase tracking-tight">Aguardando definição dos campeões</h4>
+                <p className="text-xs text-slate-400 max-w-lg leading-relaxed">A vitrine será preenchida após a conclusão e homologação dos confrontos finais na R37.</p>
+                <p className="text-[10px] font-mono text-[#D4AF37]">Histórico da rodada de corte e das fases disponível abaixo.</p>
+              </>}
+
             </div>
           </div>
 

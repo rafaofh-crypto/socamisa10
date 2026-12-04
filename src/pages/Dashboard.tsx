@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import {observedPatrimonio,finiteScore,isSpecialRound,buildSeason2026} from '../services/season2026';
+import React, { useState, useMemo, useEffect } from "react";
 import { Trophy, Award, Calendar, TrendingUp, Coins, TrendingDown } from "lucide-react";
 import { CartolaTeam } from "../services/cartollaApi";
 import { getActiveRounds, calculateStandings, calculateStats } from "../services/rankings";
@@ -26,6 +27,9 @@ export default function Dashboard({
     return currentRound === 38 ? "hall_of_fame" : "traditional text-slate-100";
   });
 
+  const season=useMemo(()=>buildSeason2026(teams,currentRound),[teams,currentRound]);
+  useEffect(()=>{if(season.completed)setDashboardView('hall_of_fame');},[season.completed]);
+
   // Calculate rounds based on selected filter
   const activeRounds = useMemo(() => {
     return getActiveRounds(currentRound, selectedTurno);
@@ -33,6 +37,7 @@ export default function Dashboard({
 
   // Calculate scores for each team based on active rounds using the central ranking service
   const standings = useMemo(() => {
+    if(!teams.every(t=>activeRounds.every(r=>finiteScore(t.scores[r]))))return [];
     return calculateStandings(teams, activeRounds);
   }, [teams, activeRounds]);
 
@@ -48,47 +53,11 @@ export default function Dashboard({
     return activeRounds.length > 0 ? Math.max(...activeRounds) : currentRound;
   }, [activeRounds, currentRound]);
 
-  // Normalize team names to match slugs deterministically (same as Destaques page)
-  const getSlug = (name: string) => {
-    return name
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-  };
-
-  const getPatrimonioForSelectedRound = (team: CartolaTeam, selectedRound: number): number => {
-    if (team.patrimonios && team.patrimonios[selectedRound] !== undefined) {
-      return team.patrimonios[selectedRound];
-    }
-
-    const slug = getSlug(team.name);
-    if (slug === "onodi-floripa") return 184.20;
-    if (slug === "ribeiro-copeiro-84-f-c") return 178.50;
-    if (slug === "montinho-artilheiro-fc") return 175.40;
-    if (slug === "sovaco-da-pantera") return 172.10;
-    if (slug === "real-barreiros-fc") return 165.80;
-    
-    // Deterministic calculation for standard teams based on overall performance up to selectedRound
-    const rounds = Array.from({ length: selectedRound }, (_, idx) => idx + 1);
-    const totalScore = rounds.reduce((sum, r) => sum + (team.scores[r] || 0), 0);
-    
-    const base = 100 + (totalScore * 0.054);
-    const hash = team.name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const variation = (hash % 120) / 10 - 6.0; // -6.0 to +6.0
-    
-    return Number(Math.min(160, Math.max(93.10, base + variation)).toFixed(2));
-  };
-
   // Compute Patrimonio standings sorted from highest to lowest
   const patrimonioStandings = useMemo(() => {
-    return teams.map(t => {
-      const patr = getPatrimonioForSelectedRound(t, maxActiveRound);
-      return {
-        ...t,
-        calculatedPatrimonio: patr
-      };
+    return teams.flatMap(t => {
+      const patr=observedPatrimonio(t,maxActiveRound);
+      return patr===null?[]:[{...t,calculatedPatrimonio:patr}];
     }).sort((a, b) => {
       if (b.calculatedPatrimonio !== a.calculatedPatrimonio) {
         return b.calculatedPatrimonio - a.calculatedPatrimonio;
@@ -129,6 +98,7 @@ export default function Dashboard({
         <SyncStatus 
           currentRound={currentRound} 
           syncTimestamp={syncTimestamp} 
+          seasonComplete={season.completed}
           source={teams.length > 0 && teams[0].id === "team_1" ? "FALLBACK" : "API" /* robust detection */} 
           isSyncing={false} 
         />
@@ -141,7 +111,7 @@ export default function Dashboard({
             </h4>
             <p className="text-[10px] text-slate-400">
               {currentRound === 38 
-                ? "Modo Gala ativo pelo fechamento do campeonato de 38 rodadas." 
+                ? "38 rodadas · confira o encerramento e os resultados disponíveis."
                 : "Consulte as posições gerais, o ranking de cartoletas ou ative o Hall da Fama."}
             </p>
           </div>
@@ -198,6 +168,7 @@ export default function Dashboard({
         <HallDaFama teams={teams} currentRound={currentRound} />
       ) : dashboardView === "patrimonio" ? (
         <>
+          {patrimonioStandings.length<teams.length&&<p role="status" className="text-xs text-amber-300">Patrimônios verificados: {patrimonioStandings.length} de {teams.length}. Valores ausentes ou divergentes não são estimados.</p>}
           {/* Top 5 Row (Patrimônio) */}
           <section className="bg-charcoal-dark/20 p-6 glass-effect rounded-2xl border-t-2 border-t-emerald-500 animate-fadeIn" id="top-5-patrimonio">
             <div className="flex items-center gap-2 mb-4">
@@ -248,7 +219,7 @@ export default function Dashboard({
                 <Coins className="w-5 h-5 text-emerald-400 opacity-80" />
               </div>
               <div className="mt-4">
-                <h5 className="font-mono text-2xl font-black text-white">C$ {patrimonioStats.richestVal.toFixed(2)}</h5>
+                <h5 className="font-mono text-2xl font-black text-white">C$ {patrimonioStandings.length?patrimonioStats.richestVal.toFixed(2):"—"}</h5>
                 <p className="text-[11px] text-emerald-300 mt-2 font-display bg-emerald-500/10 px-2 py-1 rounded border border-emerald-500/10 inline-block max-w-full truncate">
                   👑 {patrimonioStats.richestTeam} na R{maxActiveRound}
                 </p>
@@ -265,7 +236,7 @@ export default function Dashboard({
                 <TrendingDown className="w-5 h-5 text-amber-400 opacity-80" />
               </div>
               <div className="mt-4">
-                <h5 className="font-mono text-2xl font-black text-amber-400">C$ {patrimonioStats.poorestVal.toFixed(2)}</h5>
+                <h5 className="font-mono text-2xl font-black text-amber-400">C$ {patrimonioStandings.length?patrimonioStats.poorestVal.toFixed(2):"—"}</h5>
                 <p className="text-[11px] text-amber-300 mt-2 bg-amber-950/20 px-2 py-1 rounded border border-amber-950/30 inline-block max-w-full truncate">
                   📉 {patrimonioStats.poorestTeam} na R{maxActiveRound}
                 </p>
@@ -282,7 +253,7 @@ export default function Dashboard({
                 <TrendingUp className="w-5 h-5 text-blue-400 opacity-80" />
               </div>
               <div className="mt-4">
-                <h5 className="font-mono text-2xl font-black text-white">C$ {patrimonioStats.averageVal.toFixed(2)}</h5>
+                <h5 className="font-mono text-2xl font-black text-white">C$ {patrimonioStandings.length?patrimonioStats.averageVal.toFixed(2):"—"}</h5>
                 <p className="text-[11px] text-slate-400 mt-2 font-mono">
                   Média de moedas por equipe para escalar jogadores nesta rodada.
                 </p>

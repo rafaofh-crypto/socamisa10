@@ -60,7 +60,7 @@ export default function CompetitionSelector({ activeTab, onSelect }: Competition
             <div className="flex items-center gap-2">
               <div className="text-right hidden sm:block">
                 <span className="text-[8px] block font-mono text-slate-500 uppercase">Campeonato Principal</span>
-                <span className="text-[10px] font-mono text-slate-300 font-extrabold uppercase">R{17}-{38}</span>
+                <span className="text-[10px] font-mono text-slate-300 font-extrabold uppercase">Histórico e fases</span>
               </div>
               <div className={`w-2.5 h-2.5 rounded-full border flex items-center justify-center ${
                 activeTab === "copa" 
@@ -118,7 +118,7 @@ export default function CompetitionSelector({ activeTab, onSelect }: Competition
             <div className="flex items-center gap-2">
               <div className="text-right hidden sm:block">
                 <span className="text-[8px] block font-mono text-slate-500 uppercase">Campeonato Especial</span>
-                <span className="text-[10px] font-mono text-[#D4AF37] font-extrabold uppercase">Fase Final</span>
+                <span className="text-[10px] font-mono text-[#D4AF37] font-extrabold uppercase">Resultados e fases</span>
               </div>
               <div className={`w-2.5 h-2.5 rounded-full border flex items-center justify-center ${
                 activeTab === "copa_b10" 

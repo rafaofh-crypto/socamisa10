@@ -1,5 +1,7 @@
-import React from "react";
-import { RankingStanding } from "../services/rankings";
+import {buildSeason2026,finiteScore} from '../services/season2026';
+import {ClubSeasonProfile} from './ClubSeasonProfile';
+import React, {useMemo,useState,useCallback} from "react";
+import { calculateStandings, RankingStanding } from "../services/rankings";
 import TeamShield from "./TeamShield";
 
 interface RankingTableProps {
@@ -8,30 +10,21 @@ interface RankingTableProps {
   selectedTurno?: "acumulado" | "turno1" | "turno2";
 }
 
-const getVariation = (teamId: string, selectedTurno?: string) => {
-  const numId = Number(teamId.replace("team_", "")) || 0;
-  const stringToHash = teamId + (selectedTurno || "acumulado");
-  const hashVal = stringToHash.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const mod = (numId * 23 + hashVal) % 11; // ranges 0 to 10
-
-  if (mod === 0 || mod === 4 || mod === 8) {
-    return { type: "stable", text: "-" };
-  }
-  if (mod % 2 === 0) {
-    const val = (mod % 6) + 1;
-    return { type: "up", text: `↑ ${val}`, value: val };
-  } else {
-    const val = (mod % 5) + 1;
-    return { type: "down", text: `↓ ${val}`, value: val };
-  }
-};
-
 export default function RankingTable({ standings, activeRounds, selectedTurno }: RankingTableProps) {
-  return (
+  const round=activeRounds.length?Math.max(...activeRounds):0;
+  const previousRanks=useMemo(()=>{
+    const previous=activeRounds.filter(r=>r<round);
+    if(!previous.length || !standings.every(t=>previous.every(r=>finiteScore(t.scores[r]))))return new Map<string,number>();
+    return new Map(calculateStandings(standings,previous).map((t,j)=>[t.id,j+1]));
+  },[standings,activeRounds,round]);
+  const [clubId,setClubId]=useState<string|null>(null);const close=useCallback(()=>setClubId(null),[]);
+  const profileSeason=useMemo(()=>buildSeason2026(standings,Math.max(0,...standings.flatMap(t=>Object.keys(t.scores).map(Number)))),[standings]);
+  return (<>
+    {clubId&&<ClubSeasonProfile season={profileSeason} clubId={clubId} onClose={close}/>}
     <section className="glass-effect rounded-2xl overflow-hidden text-white" id="main-ranking-table">
       <div className="p-5 border-b border-gold/10 bg-charcoal-dark/30 flex justify-between items-center">
         <div>
-          <h3 className="font-display font-bold text-[15px] uppercase tracking-wider text-slate-100">Classificação Série A Acumulada</h3>
+          <h3 className="font-display font-bold text-[15px] uppercase tracking-wider text-slate-100">Classificação {selectedTurno === "turno1" ? "do primeiro turno" : selectedTurno === "turno2" ? "do segundo turno" : "Geral"}</h3>
           <p className="text-[11px] text-slate-400 mt-0.5">Posições calculadas com base no turno e filtros ativos.</p>
         </div>
         <span className="text-[10px] font-mono font-bold text-[#ff6b35] uppercase px-2.5 py-1 rounded-full bg-[#ff6b35]/10 border border-[#ff6b35]/20">
@@ -53,7 +46,8 @@ export default function RankingTable({ standings, activeRounds, selectedTurno }:
             {standings.map((t, idx) => {
               const isFirst = idx === 0;
               const isTop10 = idx < 10;
-              const variation = getVariation(t.id, selectedTurno);
+              const delta=previousRanks.has(t.id)?previousRanks.get(t.id)!-(idx+1):0;
+              const variation={type:delta>0?"up":delta<0?"down":"stable",value:Math.abs(delta)};
               return (
                 <React.Fragment key={t.id}>
                   <tr className={`hover:bg-white/5 transition ${isFirst ? "bg-[#ff6b35]/10" : ""}`}>
@@ -69,7 +63,7 @@ export default function RankingTable({ standings, activeRounds, selectedTurno }:
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <p className="font-semibold text-xs text-white uppercase tracking-wide">{t.name}</p>
+                            <button onClick={()=>setClubId(t.id)} className="font-semibold text-xs text-white uppercase tracking-wide text-left hover:underline" aria-label={`Consultar perfil de ${t.name}`}>{t.name}</button>
                           </div>
                           <p className="text-[10px] text-slate-400 font-mono">{t.owner}</p>
                         </div>
@@ -96,6 +90,6 @@ export default function RankingTable({ standings, activeRounds, selectedTurno }:
           </tbody>
         </table>
       </div>
-    </section>
+    </section></>
   );
 }

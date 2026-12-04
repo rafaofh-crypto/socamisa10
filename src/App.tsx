@@ -250,7 +250,7 @@ export default function App() {
           &copy; 2026 SÓ CAMISA 10 - TODOS OS DIREITOS RESERVADOS.
         </div>
         <div className="flex gap-4">
-          <span className="font-bold text-gold">COMPETIÇÕES ATIVAS: 5</span>
+          <span className="font-bold text-gold">{currentRound>=38?"TEMPORADA 2026 · ENCERRAMENTO":"COMPETIÇÕES DA TEMPORADA: 5"}</span>
           <span>RODADA DE ANÁLISE: {currentRound}</span>
           <span>VERSÃO: MVP.PRO</span>
         </div>

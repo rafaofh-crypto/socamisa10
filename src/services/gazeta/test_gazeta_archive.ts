@@ -9,7 +9,7 @@ import { getEditionStories } from './gazetaArchive';
 import { CONFIRMED_ROUND_SCORES, validateRoundScoreCandidate, isRecordedScore, getGazetaSourceWarning } from './editorialVerification';
 import { UNVERIFIED_GAZETA_DRAFTS } from './publishedGazetaEditions';
 
-const fact = CONFIRMED_ROUND_SCORES[0];
+const fact = CONFIRMED_ROUND_SCORES.find(t=>t.round===30&&t.clubId==='capita-buske')!;
 assert.equal(fact.score, 80.58, 'Referência independente: confirmação expressa do diretor');
 assert.ok(validateRoundScoreCandidate(fact));
 for (const changed of [
@@ -39,6 +39,7 @@ assert.equal(r30.stats.averageRoundScore,96.28);
 assert.equal(r30.radarClubs.length,50);
 assert.equal(r30.b10Digest.length,16);
 assert.equal(r30.crossStories.length,3);
+assert.equal(r30.featuredStories.length,3);
 const pirika=r30.b10Digest.find(m=>m.matchNumber===12)!;
 assert.equal(pirika.homeAggregate,229.49);
 assert.equal(pirika.awayAggregate,200.39);
@@ -52,9 +53,9 @@ assert.ok(r30.verificationNotice?.includes('Retificação autorizada'));
 assert.ok(Object.isFrozen(r30.headlineStory));
 assert.throws(() => {r30.headlineStory.headline='alteração';},TypeError);
 assert.equal(JSON.stringify(getPublishedGazetaEdition(30)),narrative);
-assert.deepEqual(getAvailableGazetaEditions(31).map(e=>e.round),[30,29,28]);
-assert.equal(getLatestGazetaEditionRound(31),30);
-for (const round of [31,NaN,0,39,30.5]) {
+assert.deepEqual(getAvailableGazetaEditions(31).map(e=>e.round),[37,36,35,34,33,32,31,30,29,28]);
+assert.equal(getLatestGazetaEditionRound(31),37);
+for (const round of [38,NaN,0,39,30.5]) {
   assert.equal(getPublishedGazetaEdition(round),null);
   assert.throws(()=>buildGazetaEdition([],round),/conferência/);
   assert.throws(()=>getEditionStories(round,[],[]),/conferência/);
@@ -73,11 +74,11 @@ assert.equal(getGazetaSourceWarning([],30),null,'A confirmação do diretor inde
 assert.equal(getGazetaSourceWarning([{...makeTeam(117.13),id:'outro',name:'Capitã Buske Junior'}],30),null,'Sem aproximações de identidade');
 assert.equal(buildGazetaEdition(wrong,30),r30);
 const html = renderToStaticMarkup(React.createElement(GazetaEditionView,{teams:wrong,currentRound:31}));
-assert.ok(html.includes('80,58'));
+// SSR opens the latest published edition; R30's immutable content is asserted above
+// and its actual archive navigation is exercised by the browser regression suite.
+assert.ok(html.includes(getPublishedGazetaEdition(37)!.headlineStory.headline));
 assert.ok(html.includes('Há divergência'));
-assert.ok(html.includes('229,49'));
-assert.ok(html.includes('200,39'));
-assert.ok(html.includes('A edição da R31 está em preparação'));
+assert.ok(!html.includes('A edição da R31 está em preparação'));
 for (const unwanted of ['257.24','16 VAGAS HOMOLOGADAS','Boletim Clássico']) assert.ok(!html.includes(unwanted),unwanted);
 assert.equal(JSON.stringify(wrong),before,'Entrada esportiva intocada');
 assert.equal(JSON.stringify(getPublishedGazetaEdition(30)),narrative);

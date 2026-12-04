@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Trophy, Crown, Clock, Calendar, Shield, Sparkles, Activity } from "lucide-react";
 import TeamShield from "./TeamShield";
 
@@ -7,6 +7,7 @@ interface Team {
   name: string;
   owner?: string;
   shieldUrl?: string | null;
+  scores?: Record<number,number>;
 }
 
 interface Match {
@@ -27,45 +28,9 @@ interface MainEventProps {
 }
 
 export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOverride }: MainEventProps) {
-  // Setup countdown to Cartola market closing
-  // We compute a dynamic future target based on June 2026 to ensure it always shows a real ticking timer!
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    // Generate a fixed upcoming target that is roughly 2 days, 16 hours ahead of the current time
-    // This makes sure the countdown is always ticking and active for the user
-    const now = new Date().getTime();
-    let targetTime = new Date("2026-06-10T16:00:00-03:00").getTime(); // Ideal Cartola target in 2026
-
-    if (now > targetTime) {
-      // Fallback: If target passed, set it to next Wednesday/Saturday 16:00
-      const daysToAdd = 3; 
-      targetTime = now + daysToAdd * 24 * 60 * 60 * 1000 + 4 * 60 * 60 * 1000;
-    }
-
-    const interval = setInterval(() => {
-      const current = new Date().getTime();
-      const difference = targetTime - current;
-
-      if (difference <= 0) {
-        clearInterval(interval);
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      } else {
-        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((difference % (1000 * 60)) / 1000);
-        setTimeLeft({ days: d, hours: h, minutes: m, seconds: s });
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const hasScore=(team:Team)=>typeof team.scores?.[round]==='number'&&Number.isFinite(team.scores[round]);
+  const finalComplete=finalMatch.isPlayed&&hasScore(finalMatch.team1)&&hasScore(finalMatch.team2);
+  const thirdComplete=thirdPlaceMatch.isPlayed&&hasScore(thirdPlaceMatch.team1)&&hasScore(thirdPlaceMatch.team2);
 
   return (
     <div className="space-y-8 animate-fadeIn" id="main-event-section">
@@ -93,52 +58,8 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
         }
       `}</style>
 
-      {/* Countdown Panel */}
-      <div className="bg-gradient-to-r from-red-650/15 via-black/45 to-red-650/15 border border-red-500/25 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="p-2 sm:p-2.5 bg-red-500/15 rounded-xl border border-red-500/30 flex items-center justify-center animate-pulse">
-            <Clock className="w-5 h-5 text-red-400" />
-          </div>
-          <div>
-            <span className="text-[9px] font-mono font-black uppercase text-red-400 tracking-wider flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" /> MERCADO FECHA EM BREVE
-            </span>
-            <h4 className="text-xs sm:text-sm font-display font-black text-white uppercase tracking-wider mt-0.5">
-              Fim de Avaliação • Rodada {round}
-            </h4>
-          </div>
-        </div>
-
-        {/* Dynamic Countdown metrics */}
-        <div className="flex gap-2 font-mono select-none">
-          <div className="flex items-center gap-1.5">
-            <div className="bg-black/60 border border-white/5 px-2.5 py-1.5 rounded-xl text-center min-w-[42px] shadow-lg">
-              <span className="text-xs sm:text-sm font-black text-white block leading-none">{timeLeft.days}</span>
-              <span className="text-[7.5px] text-slate-500 uppercase block mt-0.5">DIAS</span>
-            </div>
-            <span className="text-xs font-bold text-slate-600">:</span>
-            <div className="bg-black/60 border border-white/5 px-2.5 py-1.5 rounded-xl text-center min-w-[42px] shadow-lg">
-              <span className="text-xs sm:text-sm font-black text-white block leading-none">
-                {String(timeLeft.hours).padStart(2, "0")}
-              </span>
-              <span className="text-[7.5px] text-slate-500 uppercase block mt-0.5">HORAS</span>
-            </div>
-            <span className="text-xs font-bold text-slate-600">:</span>
-            <div className="bg-black/60 border border-white/5 px-2.5 py-1.5 rounded-xl text-center min-w-[42px] shadow-lg">
-              <span className="text-xs sm:text-sm font-black text-[#D4AF37] block leading-none">
-                {String(timeLeft.minutes).padStart(2, "0")}
-              </span>
-              <span className="text-[7.5px] text-slate-500 uppercase block mt-0.5">MINS</span>
-            </div>
-            <span className="text-xs font-bold text-slate-600">:</span>
-            <div className="bg-black/60 border border-white/5 px-2.5 py-1.5 rounded-xl text-center min-w-[42px] shadow-lg">
-              <span className="text-xs sm:text-sm font-black text-red-400 block leading-none">
-                {String(timeLeft.seconds).padStart(2, "0")}
-              </span>
-              <span className="text-[7.5px] text-slate-500 uppercase block mt-0.5">SEGS</span>
-            </div>
-          </div>
-        </div>
+      <div className="border border-emerald-500/25 bg-black/30 p-4 rounded-2xl text-center max-w-4xl mx-auto">
+        <p className="font-mono text-sm text-emerald-400">R{round} · Jogo único · {finalComplete&&thirdComplete?'Decisões encerradas':'Aguardando apuração completa'}</p>
       </div>
 
       {/* MainEvent layout holding highlighted Event Cards */}
@@ -160,7 +81,7 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
               GRANDE FINAL
             </h3>
             <p className="text-[10px] text-[#D4AF37] font-mono mt-1 tracking-widest uppercase">
-              Partida Única de 180 Minutos • Rodada {round}
+              Jogo Único • Rodada {round}
             </p>
           </div>
 
@@ -186,13 +107,13 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
                 </span>
               </div>
               <span className="text-[8px] sm:text-[9px] font-mono px-2 py-0.5 rounded bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/15 mt-1">
-                Finalista A
+                {finalComplete?((finalMatch.winner==="team1"||finalMatch.winner==="home")?"Campeão":"Vice-campeão"):"Finalista"}
               </span>
             </div>
 
             {/* Central score visualization */}
             <div className="col-span-3 flex flex-col items-center justify-center">
-              {finalMatch.isPlayed ? (
+              {finalComplete ? (
                 <div className="text-center w-full space-y-1.5">
                   <div className="bg-black/95 border border-[#D4AF37]/45 rounded-2xl px-3 py-2.5 shadow-2xl">
                     <p className="text-lg sm:text-2xl font-mono font-black text-[#D4AF37] tracking-wider leading-none">
@@ -234,13 +155,13 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
                 </span>
               </div>
               <span className="text-[8px] sm:text-[9px] font-mono px-2 py-0.5 rounded bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/15 mt-1">
-                Finalista B
+                {finalComplete?((finalMatch.winner==="team2"||finalMatch.winner==="away")?"Campeão":"Vice-campeão"):"Finalista"}
               </span>
             </div>
           </div>
 
           {/* Golden Champion Tribute at bottom */}
-          {finalMatch.isPlayed && finalMatch.winner && (
+          {finalComplete && finalMatch.winner && (
             <div className="mt-8 pt-5 border-t border-[#D4AF37]/25 text-center animate-fadeIn bg-gradient-to-t from-[#D4AF37]/5 to-transparent p-4 rounded-xl border border-[#D4AF37]/15">
               <Trophy className="w-10 h-10 text-[#D4AF37] mx-auto animate-bounce mb-2" />
               <span className="text-[9px] font-mono tracking-widest text-[#D4AF37] uppercase font-black block">CAMPEÃO SUPREMO</span>
@@ -296,13 +217,13 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
                 </span>
               </div>
               <span className="text-[8px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 mt-1">
-                Semifinalista A
+                {thirdComplete?((thirdPlaceMatch.winner==="team1"||thirdPlaceMatch.winner==="home")?"3º lugar":"4º lugar"):"Disputa de terceiro"}
               </span>
             </div>
 
             {/* Score box */}
             <div className="col-span-3 flex flex-col items-center justify-center">
-              {thirdPlaceMatch.isPlayed ? (
+              {thirdComplete ? (
                 <div className="text-center w-full space-y-1">
                   <div className="bg-black/90 border border-slate-500/30 rounded-xl px-2.5 py-2 shadow-inner">
                     <p className="text-base font-mono font-black text-amber-500 tracking-wider leading-none">
@@ -344,13 +265,13 @@ export default function MainEvent({ finalMatch, thirdPlaceMatch, round, titleOve
                 </span>
               </div>
               <span className="text-[8px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400 mt-1">
-                Semifinalista B
+                {thirdComplete?((thirdPlaceMatch.winner==="team2"||thirdPlaceMatch.winner==="away")?"3º lugar":"4º lugar"):"Disputa de terceiro"}
               </span>
             </div>
           </div>
 
           {/* Third Place Winner Tribute */}
-          {thirdPlaceMatch.isPlayed && thirdPlaceMatch.winner && (
+          {thirdComplete && thirdPlaceMatch.winner && (
             <div className="mt-6 pt-4 border-t border-slate-800 text-center animate-fadeIn bg-slate-900/40 p-2.5 rounded-lg">
               <Sparkles className="w-6 h-6 text-[#CD7F32] mx-auto mb-1 animate-pulse" />
               <span className="text-[8px] font-mono tracking-widest text-slate-400 uppercase font-black block">TERCEIRO COLOCADO</span>

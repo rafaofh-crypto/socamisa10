@@ -1,3 +1,4 @@
+import {FINANCE_2026,money2026} from '../services/finance2026';
 import React from "react";
 import TeamShield from "./TeamShield";
 import { Award, Sparkles, Trophy, Calendar } from "lucide-react";
@@ -16,24 +17,8 @@ interface DashboardSocialCardProps {
   currentRound?: number;
 }
 
-const GENERAL_AWARDS = [
-  "R$ 280,00", // 1º
-  "R$ 200,00", // 2º
-  "R$ 180,00", // 3º
-  "R$ 160,00", // 4º
-  "R$ 120,00", // 5º
-  "R$ 75,00",  // 6º
-  "R$ 60,00",  // 7º
-  "R$ 40,00",  // 8º
-  "R$ 40,00",  // 9º
-  "R$ 40,00"   // 10º
-];
-
-const TURNO_AWARDS = [
-  "R$ 160,00", // 1º
-  "R$ 110,00", // 2º
-  "R$ 90,00"   // 3º
-];
+const GENERAL_AWARDS = FINANCE_2026.geral.map(money2026);
+const TURNO_AWARDS = FINANCE_2026.turno.map(money2026);
 
 export default function DashboardSocialCard({ turnoType, standings, currentRound = 1 }: DashboardSocialCardProps) {
   let cardTitle = "Quadro Oficial de Premiações • Geral Acumulado";

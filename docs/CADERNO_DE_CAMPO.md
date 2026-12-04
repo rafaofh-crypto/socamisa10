@@ -605,3 +605,78 @@ Chromium local 390×900 e 1280×900 no build efetivo: capa uma/duas colunas, dez
 IA amiga/Gepeto: preservar o texto integral do PDF e o único ajuste, as confirmações expressas e a qualidade editorial. Não substituir por resumos genéricos, restaurar dados contestados da R30, criar volta nas decisões únicas ou antecipar campeões da Geral/turno. A confirmação da Rodada Especial é editorial nesta tarefa, não mudança de regras ou prêmio. Não fazer edições simultâneas nestes arquivos e não salvar no Drive sem autorização prévia.
 
 Publicação autorizada pela ordem do diretor. Codex acompanha a integração e a implantação e só declarará publicação concluída após o status oficial da Vercel, separadamente da revisão local.
+
+
+## 03/12/2026 — Auditoria de encerramento 2026 (cópia isolada para revisão)
+
+A Direção autorizou auditoria e correções sem commit, push, merge ou deploy. Fonte main: e2aaf1c1486fabe89a893bde323b05263fd47644. Planilha: 50 clubes, 38 rodadas, 3.800 valores completos; 3.700 valores anteriores preservados.
+
+Decisões expressas: R1 e R38 exclusivamente especiais (dez colocações cada), sem janeiro/dezembro mensal; ficha simples autorizada; campeão Geral R$ 280. Mantidos os demais recortes e critérios.
+
+Implementação isolada: modelo somente de leitura compartilhado pelo Hall, perfis e especiais; 110 registros únicos, 50 fichas; dados faltantes/divergentes não geram conquistas; zero real preservado; removidos indicadores artificiais de patrimônio/movimento/tempo. Resultados das copas e 190 tabelas idênticos antes/depois. B10 e novembro mantêm homologação; apurações finais aguardam revisão.
+
+Testes: 12 scripts, TypeScript e build aprovados; navegação local 390/1280 px, 50 perfis em cada largura, preservação R28–R37 e retificação R30. Evidências e relatório A–G entregues fora do aplicativo. Testes não substituem revisão de produção ou confirmação financeira.
+
+Pendências: revisão/homologação final; tabela financeira completa; divergência legada de desempate B10 já relatada (não alterada); revisão segura de possível credencial preexistente (não usada/divulgada). Sem alteração da planilha ou dados homologados; sem iniciar 2027.
+
+IA amiga: não restaurar dados fictícios nem listas independentes de campeões; preservar Gazeta e retificações. Usar a fonte compartilhada de conquistas, sem converter apuração em homologação. Aplicação do patch exige comparar a main atual e aprovação posterior da Direção.
+
+Revisão visual adicional: vitrine superior da B10 também passou a usar o pódio compartilhado homologado na R37, removendo espera incorreta pela R38. Seletor de copas perdeu o recorte estático falso R17–R38. Verificação de interface exige ausência de “COMPETIÇÃO EM ANDAMENTO” na B10 encerrada.
+
+
+## 04/12/2026 — Determinações finais da Direção: revisão esportiva e financeira
+
+Fonte: relatório final da Direção/Gepeto datado 03/12/2026, enviado nesta conversa. Autorizadas implementação e validação em revisão; vedados commit, push, merge e deploy. Main reconfirmada e2aaf1c1486fabe89a893bde323b05263fd47644. Cópia de 03/12 preservada; nova revisão independente.
+
+Decisões soberanas: zero do Avahy R1 legítimo (participante não escalou), entra nas estatísticas; 36 Mitos R2–R37 a R$ 80; especiais R1/R38 com dez premiados e sem mensal/Mito extra; M10 top4 (130/90/70/50), excluídos R$ 15 do quinto sem redistribuição; B10 sem dinheiro, Everton beneficiário de isenção do ticket na próxima edição. Geral, turnos e demais taxas conforme FINANCE_2026. Orçamento previsto R$ 8.615 em 103 premiações; não comprova pagamentos.
+
+Mensais: Direção confirma nove disputas financeiras, mas os nove recortes não foram informados. À pergunta sobre março–novembro, respondeu “Vou informar os nove recortes corretos”. Não excluir fevereiro por hipótese, não atribuir dinheiro aos dez quadros esportivos. Código de calendário introduziu fevereiro R2–R4 no commit 230ea6f de 04/07/2026; isso não comprova direito financeiro. Mantidos 110 registros esportivos para revisão, sem meta artificial. Financeiro identificado: 76 registros, R$ 6.005; reservados e não atribuídos 27 registros/R$ 2.610 mensais.
+
+Conferência live: 3.800 valores idênticos à captura anterior; 50 posições gerais coincidem com transcrição da Direção. Divergências sem alteração: Everton Cartola 3355,21 vs base 3355,13; Ribeiro 3074,90 vs 3075,20; Dida patrimônio 146,68 vs 146,58, invertendo posições patrimoniais 21/22 com Marixco. PDFs Cartola citados não recebidos; origem por rodada não localizada. Everton Geral/prêmio estáveis, mas aceitação irrestrita da diferença depende da conferência por rodada/etapas. Ribeiro: margem 0,17 no terceiro de julho ante Pretinho99 exige atenção à divergência 0,30; não prova impacto nem autoriza retificar.
+
+Ordens: OFFICIAL_PARTICIPANTS é sequência interna sovaco–brazzers; planilha operacional abedao–teampimenta. Mantida sequência interna; exportações usam a ordem operacional e associação por slug.
+
+Segurança: credencial de fallback no hook e validação administrativa no cliente localizadas; valores não usados/divulgados; não alteradas credenciais. Recomendadas avaliação de backend, retirada autorizada de segredos do cliente e rotação pelo responsável.
+
+IA amiga: centralizar FINANCE_2026; não voltar ao Mito R$ 50, prêmios monetários B10 ou quinto premiado M10. Não converter valores conquistados em pagamentos efetuados. Não finalizar mensais ou aceitar divergências sem fonte/decisão. Gazeta histórica preservada; edição 38 fica com Direção/Gepeto. Relatório e evidências fora do aplicativo. Sem planilha alterada, reset ou temporada 2027.
+
+Validação desta revisão: 13 scripts de teste, lint e build aprovados; navegação local em 390/1280 px, 50 perfis em cada largura; 76 registros financeiros/R$ 6.005 conferidos e mensais pendentes explicitamente bloqueados. Motores M10/B10 e 190 tabelas idênticos à referência esportiva. Nenhuma publicação realizada.
+
+## 04/12/2026 — Homologação definitiva e autorização de publicação da temporada 2026
+
+A Direção enviou o **Relatório final de homologação e autorização de publicação**, datado 03/12/2026. Esta decisão substitui as pendências e restrições de publicação das revisões anteriores. Estão autorizados conferência, implementação, testes, commit, push, merge e deploy após validação satisfatória. Não há autorização para mudar credenciais de produção.
+
+### Base histórica e divergências aceitas por decisão administrativa
+
+- **Everton:** manter 3.355,13 na base, diante dos 3.355,21 apresentados pelo Cartola. Não compensar 0,08 em rodada alguma. Preservação expressamente homologada; não significa origem técnica solucionada.
+- **Ribeiro:** manter 3.075,20 e os resultados/premiações, inclusive julho. Referências externas apresentadas: 3.074,90 na transcrição anterior e 3.074,91 no perfil oficial. Direção confirmou R37=67,96 na nossa base e informou inconsistências no gráfico do Cartola. Não reabrir o histórico.
+- **Dida:** manter patrimônio da fonte, C$ 146,58; referência externa C$ 146,68 permanece documentada. Qualquer retificação exclusivamente patrimonial exige conferência da fonte; não altera pontos nem prêmios.
+- **Avahy R1=0,00:** legítimo, homologado e definitivo, pois não escalou. Incluído nas estatísticas; não é erro, ausência ou pendência.
+
+### Ordem permanente de alimentação
+
+A sequência operacional dos 50 participantes é fixa: **abedao → teampimenta**, exatamente como a planilha histórica. Não reordenar alfabeticamente, por nomes atuais ou pela ordem interna do app. Identificação sempre por slug histórico, nunca somente pela posição em fonte externa. `season2026OperationalOrder.json` registra a sequência conferida. `OFFICIAL_PARTICIPANTS` mantém sua ordem interna original; rankings esportivos/financeiros usam ordenação de desempenho. Nenhuma linha da planilha foi escrita ou movida nesta tarefa.
+
+### Conquistas e financeiro homologados
+
+- Mensais financeiros: **março a novembro, nove disputas**, preservando seus recortes e vencedores. Fevereiro fica como registro esportivo histórico sem dinheiro; dezembro/R38 sem mensal adicional. Não apagar registros esportivos para fazer a contagem coincidir com registros financeiros.
+- Mitos: 36 rodadas R2–R37, somente 1º, R$ 80 cada.
+- Especiais R1/R38: dez premiados em cada, taxas 100/80/65/60/45/20/20/15/15/15. Sem Mito regular ou mensal extra.
+- M10: somente quatro premiados, 130/90/70/50. Excluídos definitivamente R$ 15 do quinto, sem redistribuição.
+- B10: sem dinheiro. Everton recebe **isenção do ticket da próxima edição**, sem atribuir valor monetário. Preservados Everton/Furacão/Camisa/Pretinho e todos os resultados homologados.
+- Turnos: 160/110/90 em cada; Geral: 280/200/180/160/120/75/60/40/40/40.
+- `FINANCE_2026` centraliza taxas; totais são consequência dos registros homologados, sem meta de orçamento, compensação ou redistribuição. A aplicação dessas regras produz 103 premiações/R$ 8.615; não comprova pagamentos. Todos os pagamentos continuam não confirmados.
+
+### Implementação e passagem à equipe
+
+Homologação aplicada ao modelo compartilhado Hall/perfis/especiais; retiradas mensagens atuais de pendência dos recortes e de encerramento em revisão. Todas as 50 fichas recebem o financeiro completo e suas conquistas, distinguindo títulos, colocações, estatísticas, dinheiro e benefícios. Dados incompletos/divergentes continuam bloqueando a exibição final, sem inventar resultados. Nenhum motor, critério, pontuação ou patrimônio alterado.
+
+IA amiga: preservar a tabela central, decisões e fonte auditada de 2026; não voltar a valores financeiros antigos, décimo mensal financeiro, quinto M10 premiado, dinheiro B10 ou dados fictícios. Gepeto/Direção: edição 38 continua editorial; nenhum texto publicado da Gazeta foi modificado nem recebeu valores financeiros. Sem reset ou início da temporada 2027.
+
+Revisão em branch própria baseada na main e2aaf1c1486fabe89a893bde323b05263fd47644, preservando trabalhos de terceiros. Testes incluem 50 perfis desktop/mobile, valores financeiros, ordem operacional, zero real, copas e históricos. Evidências e demonstrativo individual ficam no pacote de entrega. O status efetivo de commit/deploy é reportado na devolutiva, sem presumir publicação pela autorização.
+
+### Limitação de acesso e segurança
+
+A rede Cloud retornou 403 para o domínio oficial; a solicitação de liberação foi rejeitada pela configuração publicada. Isso limita a validação direta em produção por este ambiente; não é evidência de falha no aplicativo. O resultado de deploy será conferido pelos checks do provedor, distinguindo-o de validação visual em produção.
+
+Credenciais preexistentes no cliente, já relatadas, não foram usadas, divulgadas ou alteradas. Recomendações de autorização no servidor/remoção e rotação seguem para etapa específica aprovada.

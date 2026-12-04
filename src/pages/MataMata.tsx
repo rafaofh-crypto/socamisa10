@@ -1,3 +1,4 @@
+import {buildSeason2026} from '../services/season2026';
 import React, { useState, useMemo } from "react";
 import { CartolaTeam } from "../services/cartolaService";
 import { Team } from "../types";
@@ -24,7 +25,7 @@ interface MataMataProps {
 }
 
 export default function MataMata({ teams, currentRound, cutRound, isSimulatorsEnabled = false }: MataMataProps) {
-  const [subTab, setSubTab] = useState<"classification" | "groups" | "bracket" | "calendar">("classification");
+  const [subTab, setSubTab] = useState<"classification" | "groups" | "bracket" | "calendar">(()=>currentRound>=29?"bracket":"classification");
   const [manualScores, setManualScores] = useState<Record<string, { home: number; away: number }>>({});
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -361,6 +362,8 @@ export default function MataMata({ teams, currentRound, cutRound, isSimulatorsEn
       </div>
     );
   }
+
+  if(!isSimulatorsEnabled && currentRound>=29 && buildSeason2026(teams,29).verifiedRounds<29)return <div role="status" className="rounded-2xl border border-amber-500/30 p-6 text-amber-300">Aguardando pontuações completas e verificadas para exibir os resultados oficiais da copa. Nenhum resultado histórico foi alterado.</div>;
 
   return (
     <div className="space-y-6 animate-fadeIn">

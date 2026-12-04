@@ -88,7 +88,7 @@ export function calculateStandings(teams: CartolaTeam[], activeRounds: number[])
  * Calcula estatísticas de melhor/pior rodada e médias
  */
 export function calculateStats(teams: CartolaTeam[], activeRounds: number[]): GeneralStats {
-  let bestScore = 0;
+  let bestScore = -Infinity;
   let worstScore = Infinity;
   let bestTeam = "";
   let bestRound = 0;
@@ -99,8 +99,8 @@ export function calculateStats(teams: CartolaTeam[], activeRounds: number[]): Ge
 
   teams.forEach((t) => {
     activeRounds.forEach((r) => {
-      const score = t.scores[r] || 0;
-      if (score > 0) {
+      const score = t.scores[r];
+      if (typeof score === "number" && Number.isFinite(score)) {
         totalScoreAllRounds += score;
         scoreCount++;
 
@@ -119,6 +119,7 @@ export function calculateStats(teams: CartolaTeam[], activeRounds: number[]): Ge
   });
 
   if (worstScore === Infinity) worstScore = 0;
+  if (bestScore === -Infinity) bestScore=0;
   const generalAverage = scoreCount > 0 ? totalScoreAllRounds / scoreCount : 0;
 
   return {

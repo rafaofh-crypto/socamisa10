@@ -258,16 +258,16 @@ export function getTournamentCalendar(currentRound: number): TournamentCalendarE
     },
     {
       round: 38,
-      generalEvent: "Gala de Encerramento e Entrega de Prêmios",
+      generalEvent: "Rodada Especial R38 · Encerramento da Geral e do segundo turno",
       copaM10: {
-        phase: "Bloqueio de Copas",
-        description: "Copa M10 Encerrada - Foco no Gala do Ranking Geral",
-        rules: "Bloqueio completo de Copas. Rodada sem novos jogos das competições mata-mata."
+        phase: "Encerrada",
+        description: "Copa M10 encerrada na R29 · consulta histórica",
+        rules: "Rodada sem novos jogos das copas. Histórico e resultados permanecem acessíveis."
       },
       copaB10: {
-        phase: "Bloqueio de Copas",
-        description: "Copa B10 Encerrada - Foco no Gala do Ranking Geral",
-        rules: "Bloqueio completo de Copas. Visualização dos campeões gerais e premiações."
+        phase: "Encerrada",
+        description: "Copa B10 encerrada na R37 · consulta histórica",
+        rules: "Rodada sem novos jogos das copas. Consulta aos resultados homologados."
       }
     }
   ];
